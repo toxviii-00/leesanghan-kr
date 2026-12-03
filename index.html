@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이상한콘텐츠</title>
+<meta name="description" content="사람들의 머릿속에 각인시키다. 정부·공공기관 전문 시그니처 영상·SNS 콘텐츠 제작사 이상한콘텐츠. 광고 없이 오가닉으로 터지는 콘텐츠, 울산에서 전국으로.">
+<meta property="og:title" content="이상한콘텐츠 | 사람들의 머릿속에 각인시키다">
+<meta property="og:description" content="정부·공공기관 전문 시그니처 영상·SNS 콘텐츠 제작사. 광고 없이 오가닉으로 터지는 콘텐츠.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 설계: 시네마 다크(#0b0b0c) + 브랜드 주황(#FC5B08). 빌보드 히어로 → 가로 스크롤 레일(TOP10·시그니처·홍보영상·SNS) → 보고서형 정보 섹션. 단일 다크 테마 */
+:root{--bg:#0b0b0c;--bg-2:#141416;--bg-3:#1d1d21;--ink:#f4f3ef;--ink-2:#b4b4ba;--ink-3:#7f7f86;--line:rgba(255,255,255,.1);--accent:#FC5B08;--accent-2:#ff8a4c;--accent-soft:rgba(252,91,8,.14);--display:"Gothic A1","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--gut:clamp(16px,4vw,56px);--sec:clamp(64px,8vw,112px);--r:10px;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--display);font-weight:900;letter-spacing:-.02em;line-height:1.12;text-wrap:balance}
+a{color:inherit;text-decoration:none}img,svg,iframe{max-width:100%;display:block}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1360px;margin:0 auto;padding:0 var(--gut)}
+.sec{padding:var(--sec) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--accent-2);text-transform:uppercase}
+.eyebrow::before{content:"";width:18px;height:3px;background:var(--accent)}
+.h2{font-size:clamp(28px,4vw,50px);margin-top:12px}
+.lead{font-size:clamp(16px,1.4vw,19px);color:var(--ink-2);max-width:62ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:6px;font-weight:700;font-size:15px;background:#fff;color:#0b0b0c;transition:transform .15s,background .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px);opacity:.92}.btn.accent{background:var(--accent);color:#fff}.btn.glass{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(6px)}.btn.glass:hover{background:rgba(255,255,255,.24)}.btn.line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)}.btn.line:hover{border-color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.reveal.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{transform:translateY(16px)}to{transform:translateY(0)}}
+.num{font-variant-numeric:tabular-nums}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:26px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ===== 헤더 ===== -->
+<style>
+.hd{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s;background:linear-gradient(to bottom,rgba(0,0,0,.75),rgba(0,0,0,0))}
+.hd.solid{background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;height:68px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:20px;letter-spacing:-.03em;white-space:nowrap}
+.logo .mark{width:28px;height:28px;background:var(--accent);color:#fff;border-radius:6px;display:grid;place-items:center;transform:rotate(-8deg);font-size:18px;line-height:1}
+.nav{display:flex;gap:22px;font-size:14.5px;font-weight:600;color:var(--ink-2);flex:1}
+.nav a:hover,.nav a.on{color:#fff}
+.hd-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+.hd .btn{padding:9px 16px;font-size:13.5px}
+.menu-btn{display:none;width:42px;height:42px;border-radius:8px;border:1px solid var(--line);place-items:center}
+.menu-btn span{display:block;width:18px;height:2px;background:#fff;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
+@media (max-width:980px){.nav{display:none;position:absolute;top:68px;left:0;right:0;background:rgba(11,11,12,.97);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px var(--gut) 16px}.nav.open{display:flex}.nav a{padding:12px 0;border-bottom:1px solid var(--line)}.menu-btn{display:grid}.hd .btn.line{display:none}}
+</style>
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="이상한콘텐츠 홈"><span class="mark" aria-hidden="true">!</span>이상한콘텐츠</a>
+    <nav class="nav" id="nav" aria-label="주요 메뉴">
+      <a href="#top">홈</a><a href="#rows">포트폴리오</a><a href="#cases">대표 사례</a><a href="#press">언론 보도</a><a href="#products">상품·견적</a><a href="#process">진행 방식</a><a href="#faq">FAQ</a><a href="#about">회사</a>
+    </nav>
+    <div class="hd-cta">
+      <a class="btn line" href="#onepager">보고용 1장 요약</a>
+      <a class="btn accent" href="#contact">견적·문의</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="메뉴 열기"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 빌보드 히어로 ===== -->
+<style>
+.bb{position:relative;min-height:clamp(560px,82vh,860px);display:flex;align-items:flex-end;isolation:isolate;overflow:hidden}
+.bb .bgimg{position:absolute;inset:0;z-index:-2;background:#000 80% 25%/cover no-repeat}
+.bb::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,11,12,.92) 0%,rgba(11,11,12,.6) 45%,rgba(11,11,12,.1) 80%),linear-gradient(to top,var(--bg) 0%,rgba(11,11,12,.2) 35%,rgba(11,11,12,0) 60%)}
+.bb .wrap{width:100%;padding-top:120px;padding-bottom:clamp(40px,7vw,90px)}
+.bb .orig{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:#fff;text-transform:uppercase}
+.bb .orig i{font-style:normal;background:var(--accent);padding:3px 7px;border-radius:3px;font-family:var(--display);font-size:13px}
+.bb h1{font-size:clamp(40px,6.6vw,96px);line-height:1.02;margin-top:14px;max-width:12ch;text-shadow:0 6px 40px rgba(0,0,0,.5)}
+.bb h1 em{font-style:normal;color:var(--accent)}
+.bb .meta{display:flex;gap:10px 18px;flex-wrap:wrap;margin-top:18px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.bb .meta b{color:#fff}.bb .meta .pill{border:1px solid rgba(255,255,255,.4);padding:1px 8px;border-radius:4px;font-size:12px;color:#fff}
+.bb p.sub{font-size:clamp(16px,1.5vw,19px);color:#e8e8e4;max-width:52ch;margin-top:18px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.bb .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.bb .btn{padding:14px 26px;font-size:16px}
+.bb .play-ic{width:0;height:0;border-left:16px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.bb .kpi{display:flex;gap:28px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);max-width:760px}
+.bb .kpi b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em}
+.bb .kpi span{font-size:12.5px;color:var(--ink-2)}
+</style>
+<main id="top">
+<section class="bb" aria-label="메인">
+  <div class="bgimg" data-bg="hero"></div>
+  <div class="wrap">
+    <span class="orig"><i>!</i> 이상한콘텐츠 오리지널</span>
+    <h1>사람들의 <em>머릿속</em>에<br><em>각인</em>시키다.</h1>
+    <div class="meta"><b>2024 – 2026</b><span class="pill">광고비 0원</span><span>정부·공공기관 전문</span><span>시그니처 영상 · SNS 운영</span><span>울산 → 전국</span></div>
+    <p class="sub">사람들은 광고를 기억하지 않습니다. 광고를 보며 느꼈던 감정을 기억합니다. 조회수를 사지 않고, 사람들이 스스로 퍼 나르는 감정을 설계합니다.</p>
+    <div class="ctas">
+      <button class="btn" data-play="a4Q2pbGzFyE" data-start="8" data-ptitle="이상한콘텐츠 메인 영상"><span class="play-ic" aria-hidden="true"></span> 메인 영상 재생</button>
+      <a class="btn glass" href="#rows">포트폴리오 둘러보기</a>
+      <a class="btn glass" href="#onepager">보고용 1장 요약</a>
+    </div>
+    <div class="kpi">
+      <div><b class="num" data-count="1580" data-suffix="만">1,580만</b><span>단일 릴스 최고 조회 (울주군)</span></div>
+      <div><b class="num" data-count="640" data-suffix="만">640만</b><span>남구 롤러코스터 인스타</span></div>
+      <div><b class="num" data-count="37" data-suffix="편">37편</b><span>공개 포트폴리오</span></div>
+      <div><b class="num" data-count="15" data-suffix="+">15+</b><span>함께한 지자체·기관</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 레일(넷플릭스 행) ===== -->
+<style>
+.rows{padding:10px 0 var(--sec)}
+.row{margin-top:clamp(28px,4vw,52px);position:relative}
+.row .rh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:0 var(--gut);margin-bottom:12px}
+.row h2{font-size:clamp(19px,2vw,26px);display:flex;align-items:baseline;gap:12px}
+.row h2 small{font-family:var(--body);font-weight:600;font-size:13px;color:var(--ink-3)}
+.row .more{font-size:13.5px;font-weight:700;color:var(--accent-2);white-space:nowrap}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px var(--gut) 26px;scrollbar-width:none;min-width:0}
+.rail::-webkit-scrollbar{display:none}
+.tile{position:relative;flex:0 0 clamp(230px,22vw,330px);aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--bg-3);scroll-snap-align:start;transition:transform .25s ease,box-shadow .25s ease;display:block;isolation:isolate}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.tile:hover,.tile:focus-visible{transform:scale(1.07);box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:2}
+.tile:hover img{transform:scale(1.04)}
+.tile .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.25) 55%,rgba(0,0,0,0));opacity:.95}
+.tile .org{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--accent-2);text-transform:uppercase}
+.tile .t{font-weight:700;font-size:14.5px;line-height:1.3;margin-top:3px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.tile .st{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.tile .st span{font-size:11px;font-weight:700;padding:2px 7px;border-radius:3px;background:rgba(255,255,255,.14);backdrop-filter:blur(4px)}
+.tile .st .c-yt{background:#e62117}.tile .st .c-ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}.tile .st .c-sh{background:#444}
+.tile .pl{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.tile .pl::after{content:"";border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.tile:hover .pl{opacity:1}
+.tile.ext .pl::after{content:"↗";border:0;font-weight:800;font-size:15px;margin:0;line-height:1}
+.tile.tall{flex-basis:clamp(150px,13vw,200px);aspect-ratio:9/16}
+.top .tile{flex-basis:clamp(320px,30vw,440px);display:grid;grid-template-columns:30% 1fr;overflow:visible;background:transparent;border-radius:0}
+.top .tile .rank{font-family:var(--display);font-weight:900;font-size:clamp(96px,10.5vw,150px);line-height:.8;color:var(--bg);-webkit-text-stroke:3px rgba(255,255,255,.8);align-self:end;justify-self:end;margin-right:-10px;position:relative;z-index:1}
+.top .tile .pic{position:relative;border-radius:var(--r);overflow:hidden;background:var(--bg-3);aspect-ratio:16/9;align-self:end}
+.top .tile .pic img{height:100%}
+.top .tile .ov{border-radius:var(--r)}
+.rbtn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:84px;background:rgba(11,11,12,.7);display:grid;place-items:center;font-size:26px;font-weight:900;z-index:3;border-radius:6px;opacity:0;transition:opacity .2s}
+.row:hover .rbtn,.rbtn:focus-visible{opacity:1}
+.rbtn.prev{left:6px}.rbtn.next{right:6px}
+@media (max-width:700px){.rbtn{display:none}.top .tile{flex-basis:260px}}
+</style>
+<section class="rows" id="rows">
+  <div class="row top" id="rowTop">
+    <div class="rh"><h2>오늘의 TOP 10 <small>조회수 기준 · 전부 광고비 0원</small></h2><a class="more" href="#rowSig">전체 보기 →</a></div>
+    <button class="rbtn prev" aria-label="이전">‹</button><div class="rail" id="railTop"></div><button class="rbtn next" aria-label="다음">›</button>
+  </div>
+  <div class="row" id="rowSig">
+    <div class="rh"><h2>이상한콘텐츠 시그니처 <small>조회수는 사지 않습니다. 벌어들입니다.</small></h2><a class="more" href="https://www.youtube.com/playlist?list=PLCSF6SNDrvBVQRMhK2O4BKhCW6YH35HP-" target="_blank" rel="noopener">유튜브 재생목록 ↗</a></div>
+    <button class="rbtn prev" aria-label="이전">‹</button><div class="rail" id="railSig"></div><button class="rbtn next" aria-label="다음">›</button>
+  </div>
+  <div class="row" id="rowUlju">
+    <div class="rh"><h2>울주군 × 옹기맨 유니버스 <small>캐릭터 IP로 키운 군 단위 채널</small></h2></div>
+    <button class="rbtn prev" aria-label="이전">‹</button><div class="rail" id="railUlju"></div><button class="rbtn next" aria-label="다음">›</button>
+  </div>
+  <div class="row" id="rowNamgu">
+    <div class="rh"><h2>울산 남구 고래방송국 <small>롤러코스터부터 고래축제까지</small></h2></div>
+    <button class="rbtn prev" aria-label="이전">‹</button><div class="rail" id="railNamgu"></div><button class="rbtn next" aria-label="다음">›</button>
+  </div>
+  <div class="row" id="rowNation">
+    <div class="rh"><h2>울산 밖에서도 통했습니다 <small>김제 · 양산 · 괴산 · 제천 · 거제 · 구미 · 전남광주</small></h2></div>
+    <button class="rbtn prev" aria-label="이전">‹</button><div class="rail" id="railNation"></div><button class="rbtn next" aria-label="다음">›</button>
+  </div>
+  <div class="row" id="rowAds">
+    <div class="rh"><h2>Ads · 홍보 영상 <small>시네마틱 브랜드 필름 · 정책 스토리</small></h2></div>
+    <button class="rbtn prev" aria-label="이전">‹</button><div class="rail" id="railAds"></div><button class="rbtn next" aria-label="다음">›</button>
+  </div>
+  <div class="row" id="rowSns">
+    <div class="rh"><h2>SNS 채널 운영 <small>기관 인스타그램 릴스 · 월 단위 운영</small></h2></div>
+    <button class="rbtn prev" aria-label="이전">‹</button><div class="rail" id="railSns"></div><button class="rbtn next" aria-label="다음">›</button>
+  </div>
+  <p style="padding:0 var(--gut);font-size:13px;color:var(--ink-3)">썸네일을 클릭하면 유튜브 영상은 이 페이지에서 바로 재생되고, 인스타그램 릴스는 새 창으로 열립니다. 조회수는 2026년 12월 기준 각 기관 공식 채널 수치입니다.</p>
+</section>
+
+<!-- ===== 왜 이상한콘텐츠인가 ===== -->
+<style>
+.why{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.why .card{background:var(--bg)}
+.card .no{font-family:var(--display);font-weight:900;font-size:12.5px;color:var(--accent-2);letter-spacing:.08em}
+.card h3{font-size:21px;margin-top:10px}.card p{color:var(--ink-2);margin-top:10px;font-size:15px}
+.nots{margin-top:40px;border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:1fr 2fr;gap:clamp(20px,4vw,48px);background:linear-gradient(135deg,rgba(252,91,8,.12),rgba(252,91,8,0) 60%)}
+.nots h3{font-size:clamp(22px,2.3vw,30px)}.nots p.s{color:var(--ink-2);margin-top:12px;font-size:15px}
+.nots ul{list-style:none;display:grid;gap:12px}
+.nots li{display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+.nots li i{font-style:normal;width:28px;height:28px;border-radius:7px;background:var(--accent);display:grid;place-items:center;font-weight:900;font-family:var(--display);color:#fff}
+.nots li b{display:block}.nots li span{font-size:14px;color:var(--ink-2)}
+.compare{margin-top:40px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.compare table{width:100%;border-collapse:collapse;font-size:14.5px}
+.compare th,.compare td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.compare th{font-size:12.5px;letter-spacing:.06em;color:var(--ink-2);font-weight:700;background:var(--bg-3)}
+.compare td:first-child{font-weight:700;width:22%}.compare td.ours{background:var(--accent-soft)}.compare tr:last-child td{border-bottom:0}
+@media (max-width:900px){.why .grid{grid-template-columns:1fr}.nots{grid-template-columns:1fr}.compare{overflow-x:auto}.compare table{min-width:620px}}
+</style>
+<section class="sec why" id="why">
+  <div class="wrap">
+    <span class="eyebrow">왜 이상한콘텐츠인가</span>
+    <h2 class="h2">정보를 전달하는 영상은 많습니다.<br>기억에 남는 영상은 드뭅니다.</h2>
+    <p class="lead">공공기관 홍보영상의 대부분은 올리는 순간 끝납니다. 우리는 기관의 "대표 콘텐츠"가 될 한 편을 만들고, 그 한 편이 숏폼·보도·2차 창작으로 번지도록 처음부터 구조를 짭니다.</p>
+    <div class="grid">
+      <article class="card reveal"><span class="no">01 · HOOK</span><h3>첫 1~3초에 승부를 겁니다</h3><p>스크롤을 멈추게 하는 장면을 먼저 설계하고, 그 장면에 정책 메시지를 얹습니다. 순서가 반대면 아무도 끝까지 보지 않습니다.</p></article>
+      <article class="card reveal"><span class="no">02 · STYLE</span><h3>B급 유머 × 시네마틱 연출</h3><p>엉뚱한 설정과 드론·시네마틱 영상미를 한 편에 섞습니다. 웃기는데 촌스럽지 않은 것, 그게 공공기관 콘텐츠에서 가장 어려운 균형입니다.</p></article>
+      <article class="card reveal"><span class="no">03 · SPREAD</span><h3>댓글 반응까지 미리 설계합니다</h3><p>기획 단계에서 시청자의 반응과 댓글 흐름을 예측해 참여와 2차 바이럴이 자연스럽게 일어나게 합니다. 유명인 없이도 터지는 이유입니다.</p></article>
+    </div>
+    <div class="nots reveal">
+      <div><h3>이상한콘텐츠가<br>하지 않는 세 가지</h3><p class="s">당장의 숫자를 위한 광고·이벤트는 채널을 병들게 합니다. 광고 집행은 기관이 원할 때만 협의해 진행합니다.</p></div>
+      <ul>
+        <li><i>✕</i><div><b>광고로 조회수 사기</b><span>광고 조회수는 평균 시청시간을 낮춰 추천 알고리즘을 망가뜨리고, 채널이 엉뚱한 시청자를 학습하게 만듭니다.</span></div></li>
+        <li><i>✕</i><div><b>댓글 이벤트로 댓글 수 늘리기</b><span>영상을 보지 않고 남긴 댓글은 참여 데이터의 질을 떨어뜨리고 지표를 왜곡합니다.</span></div></li>
+        <li><i>✕</i><div><b>기획 없이 유명인부터 섭외하기</b><span>인지도에만 기댄 영상은 성과 대비 비용이 큽니다. 기획이 먼저고, 섭외는 그 다음입니다.</span></div></li>
+      </ul>
+    </div>
+    <div class="compare reveal">
+      <table>
+        <thead><tr><th scope="col">비교 항목</th><th scope="col">일반 홍보영상 용역</th><th scope="col">이상한콘텐츠 시그니처 영상</th></tr></thead>
+        <tbody>
+          <tr><td>기획의 출발점</td><td>기관이 전달하고 싶은 정보</td><td class="ours">시민이 멈춰 서서 볼 장면</td></tr>
+          <tr><td>결과물</td><td>본편 1편</td><td class="ours">본편 1편 + 숏폼 재가공 + 썸네일·제목 A/B 세트</td></tr>
+          <tr><td>확산 방식</td><td>기관 채널 게시, 필요 시 광고 집행</td><td class="ours">오가닉 확산 설계가 기본, 광고는 선택</td></tr>
+          <tr><td>납품 후</td><td>영상 파일 전달로 종료</td><td class="ours">댓글 모니터링 · 썸네일 A/B 테스트 · 성과 리포트</td></tr>
+          <tr><td>채널에 남는 것</td><td>영상 1개</td><td class="ours">기관의 "대표 콘텐츠"라는 자산</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 대표 사례 ===== -->
+<style>
+.yt{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg-3);isolation:isolate}
+.yt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.yt .play{position:absolute;inset:0;z-index:1;display:grid;place-items:center;background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)}
+.yt .play::before{content:"";width:66px;height:66px;border-radius:50%;background:var(--accent);box-shadow:0 10px 30px rgba(252,91,8,.45);transition:transform .15s}
+.yt .play::after{content:"";position:absolute;border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.yt:hover .play::before{transform:scale(1.08)}
+.yt .cap{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-size:13.5px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.7);pointer-events:none;display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
+.yt .cap small{font-weight:500;opacity:.8;white-space:nowrap}
+.case{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(36px,5vw,60px) 0;border-top:1px solid var(--line)}
+.case:first-of-type{margin-top:48px}
+.case:nth-of-type(even) .yt{order:2}
+.case .org{font-size:12.5px;letter-spacing:.08em;font-weight:700;color:var(--accent-2);text-transform:uppercase}
+.case h3{font-size:clamp(22px,2.5vw,32px);margin-top:10px}
+.story{display:grid;gap:12px;margin-top:20px}
+.story div{display:grid;grid-template-columns:62px 1fr;gap:14px;font-size:14.5px;color:var(--ink-2)}
+.story b{color:var(--accent-2);font-size:12px;letter-spacing:.06em;padding-top:3px}
+.kpis{display:flex;gap:24px;flex-wrap:wrap;margin-top:22px}
+.kpis div b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.02em}
+.kpis div span{font-size:12.5px;color:var(--ink-3)}
+.case .pr{margin-top:14px;font-size:13px;color:var(--ink-3)}.case .pr a{color:var(--ink-2);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.case{grid-template-columns:1fr}.case:nth-of-type(even) .yt{order:0}}
+</style>
+<section class="sec cases" id="cases">
+  <div class="wrap">
+    <span class="eyebrow">대표 사례</span>
+    <h2 class="h2">문제 → 아이디어 → 결과.<br>보고서 순서대로 보여드립니다.</h2>
+
+    <article class="case reveal">
+      <div class="yt" data-id="pvumkIDI4xM" data-title="롤러코스터 타고 줌회의를 한다면 눈치 챌까?"><img data-img="c1" alt=""><button class="play" aria-label="영상 재생: 롤러코스터 타고 줌회의"></button><span class="cap">롤러코스터 타고 줌회의를 한다면 눈치 챌까?<small>울산남구 고래방송국</small></span></div>
+      <div>
+        <span class="org">울산 남구 · 웨일즈카트 · 2026.06</span>
+        <h3>놀이기구 하나로 전국 뉴스에 나온 구청 영상</h3>
+        <div class="story">
+          <div><b>문제</b><span>장생포에 새로 생긴 익스트림 시설 '웨일즈카트'와 수국 페스티벌을 알려야 하지만, 관광 홍보영상은 조회수가 나오지 않는다는 선입견.</span></div>
+          <div><b>아이디어</b><span>'시설 설명'을 버리고, 재택근무인 척 크로마키를 붙이고 롤러코스터 위에서 줌 회의를 하는 공무원이라는 상황극으로 첫 2초에 웃음을 만들었습니다.</span></div>
+          <div><b>결과</b><span>팔로워 3.3만 계정에서 인스타 조회 640만(팔로워의 190배). 유튜브 340만. YTN·한국일보·오마이뉴스 등 전국 보도, 커뮤니티 2차 확산 3,000만 회 이상.</span></div>
+        </div>
+        <div class="kpis"><div><b class="num">640만</b><span>인스타 릴스</span></div><div><b class="num">340만</b><span>유튜브</span></div><div><b class="num">122만</b><span>쇼츠</span></div><div><b class="num">0원</b><span>광고비</span></div></div>
+        <p class="pr">보도: <a href="#press">YTN · 한국일보 · 경상일보 · 오마이뉴스 · 울산뉴스넷</a></p>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="yt" data-id="NCD-zEIbEBA" data-title="(원조) 한국판 퉁퉁퉁 사후르"><img data-img="c2" alt=""><button class="play" aria-label="영상 재생: 한국판 퉁퉁퉁 사후르"></button><span class="cap">(원조) 한국판 퉁퉁퉁 사후르<small>울주군 공식 유튜브</small></span></div>
+      <div>
+        <span class="org">울주군 · 옹기축제 · 옹기맨 IP · 2025 →</span>
+        <h3>캐릭터 하나로 축제와 채널을 함께 키운 이야기</h3>
+        <div class="story">
+          <div><b>문제</b><span>군 단위 채널은 올릴 때마다 처음부터 다시 시작합니다. 구독자가 다음 편을 기다릴 이유가 없기 때문입니다.</span></div>
+          <div><b>아이디어</b><span>'항아리 게임' 캐릭터를 패러디한 '옹기맨'을 만들고 후속작·극장판·동상 설립·외국인 반응까지 시리즈로 이어갔습니다. 채널에 '얼굴'을 심은 겁니다.</span></div>
+          <div><b>결과</b><span>축제 영상 86만, 인스타 250만. 충주맨이 패러디하며 전국 화제, 2차 콘텐츠 합산 900만. 2025 옹기축제 방문객 16만 명. 2026년에도 옹기맨이 돌아와 다시 보도됐습니다.</span></div>
+        </div>
+        <div class="kpis"><div><b class="num">86만</b><span>유튜브 본편</span></div><div><b class="num">250만</b><span>인스타</span></div><div><b class="num">900만</b><span>2차 콘텐츠 합산</span></div><div><b class="num">16만</b><span>축제 방문객</span></div></div>
+        <p class="pr">보도: <a href="#press">뉴시스 · 서울신문 · 경상일보 · 울산매일 · 인사이트</a></p>
+      </div>
+    </article>
+
+    <article class="case reveal">
+      <div class="yt" data-id="ZNDuC8WxwJo" data-title="저 매국노 아닙니다."><img data-img="c3" alt=""><button class="play" aria-label="영상 재생: 저 매국노 아닙니다"></button><span class="cap">저 매국노 아닙니다.<small>김제시 공식 유튜브</small></span></div>
+      <div>
+        <span class="org">김제시 · 2026</span>
+        <h3>울산 밖에서도 통한다는 증명</h3>
+        <div class="story">
+          <div><b>문제</b><span>수도권에서 멀고 인지도가 낮은 지역 채널. 기존 방식으로는 지역 주민 외에는 보지 않습니다.</span></div>
+          <div><b>아이디어</b><span>제목과 첫 장면에서 "왜?"가 먼저 생기게 설계했습니다. 지역 소개는 궁금증이 생긴 다음에 나옵니다.</span></div>
+          <div><b>결과</b><span>김제시 공식 채널에서 유튜브 240만, 인스타 250만. 울산 밖 지자체에서도 같은 방식이 통한다는 것을 확인한 사례입니다.</span></div>
+        </div>
+        <div class="kpis"><div><b class="num">240만</b><span>유튜브</span></div><div><b class="num">250만</b><span>인스타</span></div><div><b>전북</b><span>울산 외 지역 첫 대형 성과</span></div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 언론 보도 ===== -->
+<style>
+.press{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.press .sum{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px}
+.press .sum div b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(26px,2.6vw,36px);color:var(--accent-2)}
+.press .sum div span{font-size:13px;color:var(--ink-2)}
+.press .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:32px}
+.press .tabs button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.press .tabs button.on{background:#fff;color:#0b0b0c;border-color:#fff}
+.plist{margin-top:18px;border-top:1px solid var(--line)}
+.plist a{display:grid;grid-template-columns:96px 110px 1fr auto;gap:16px;align-items:baseline;padding:16px 4px;border-bottom:1px solid var(--line);transition:background .15s}
+.plist a:hover{background:rgba(255,255,255,.04)}
+.plist .d{font-size:13px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.plist .m{font-size:13px;font-weight:700;color:var(--accent-2)}
+.plist .t{font-size:15.5px;font-weight:600}
+.plist .p{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.plist .p::before{content:"▸ ";color:var(--accent)}
+@media (max-width:760px){.plist a{grid-template-columns:1fr;gap:4px}.plist .p{display:none}}
+</style>
+<section class="sec press" id="press">
+  <div class="wrap">
+    <span class="eyebrow">언론 보도</span>
+    <h2 class="h2">광고 없이 만든 영상이<br>뉴스가 됐습니다.</h2>
+    <p class="lead">기관 담당자가 가장 반기는 성과는 조회수보다 '보도'입니다. 기사 제목을 누르면 원문으로 이동합니다.</p>
+    <div class="sum"><div><b class="num" id="pressN">12</b><span>보도 기사 (수집분)</span></div><div><b>YTN · 한국일보 · 뉴시스 · 서울신문</b><span>전국 매체</span></div><div><b>14F</b><span>고래축제 영상 방송 소개</span></div></div>
+    <div class="tabs" id="pressTabs" role="tablist"></div>
+    <div class="plist" id="plist"></div>
+  </div>
+</section>
+
+<!-- ===== 상품·견적 ===== -->
+<style>
+.products .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;align-items:stretch}
+.pkg{position:relative;display:flex;flex-direction:column}
+.pkg.hot{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.pkg .badge{position:absolute;top:-13px;left:22px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px}
+.pkg .for{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.pkg h3{font-size:23px;margin-top:8px}
+.pkg .price{font-family:var(--display);font-weight:900;font-size:21px;margin-top:12px}
+.pkg .price small{display:block;font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.pkg ul{list-style:none;margin-top:16px;display:grid;gap:9px;font-size:14.5px;flex:1}
+.pkg li{padding-left:20px;position:relative}
+.pkg li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;background:var(--accent);border-radius:2px;transform:rotate(45deg)}
+.pkg .btn{margin-top:22px;justify-content:center}
+.note{margin-top:20px;font-size:13.5px;color:var(--ink-2)}
+@media (max-width:900px){.products .grid{grid-template-columns:1fr}}
+</style>
+<section class="sec products" id="products">
+  <div class="wrap">
+    <span class="eyebrow">상품·견적 구조</span>
+    <h2 class="h2">예산 편성 단계에서<br>바로 쓸 수 있게 묶었습니다.</h2>
+    <p class="lead">단건으로 시작해도 되고, 연간으로 묶으면 편당 단가가 내려갑니다. 정확한 금액은 기관 상황(촬영 규모·출연·지역)에 따라 견적서로 드립니다.</p>
+    <div class="grid">
+      <article class="card pkg reveal"><span class="for">처음 함께하는 기관에 적합</span><h3>시그니처 영상 1편</h3><p class="price">문의 시 견적<small>단건 제작, 통상 6~8주</small></p><ul><li>채널 전수조사 + 기획안·시놉시스 2안</li><li>본편 1편 (드론·시네마틱 포함)</li><li>숏폼 재가공 3편 + 썸네일·제목 A/B</li><li>시사 2회, 수정 2회</li><li>공개 후 4주 성과 리포트</li></ul><a class="btn line" href="#contact">견적 요청</a></article>
+      <article class="card pkg hot reveal"><span class="badge">가장 많이 선택</span><span class="for">채널을 자산으로 키우려는 기관</span><h3>연간 시그니처 패키지</h3><p class="price">문의 시 견적<small>연 4편 기준, 편당 단가 인하 · 분기별 1편 공개</small></p><ul><li>연간 콘텐츠 로드맵 (축제·정책 일정 연동)</li><li>시그니처 영상 4편 + 숏폼 12편 이상</li><li>고정 캐릭터·포맷 개발 (옹기맨처럼 IP화)</li><li>분기 성과 보고서 (내부 보고용 양식)</li><li>긴급 이슈 대응 숏폼 연 2회</li></ul><a class="btn accent" href="#contact">연간 계약 상담</a></article>
+      <article class="card pkg reveal"><span class="for">운영 인력이 부족한 부서</span><h3>SNS 채널 운영 + 숏폼</h3><p class="price">문의 시 견적<small>월 단위, 인스타·유튜브 쇼츠 중심</small></p><ul><li>월 콘텐츠 캘린더 + 승인 절차 설계</li><li>숏폼·카드뉴스 월 8~12건</li><li>댓글 모니터링 · 1차 응대 가이드</li><li>월간 리포트 (도달·팔로워·반응)</li><li>이벤트·퀴즈 기획 (경품 발송 대행 가능)</li></ul><a class="btn line" href="#contact">운영 상담</a></article>
+    </div>
+    <p class="note">계약 형태: 수의계약, 입찰, 정부광고(언론진흥재단 경유) 방식 모두 진행 경험이 있습니다. 기관 회계 기준에 맞춰 견적서와 산출내역서를 드립니다. 기업 브랜디드 영상도 별도 문의로 진행합니다.</p>
+  </div>
+</section>
+
+<!-- ===== 진행 방식 ===== -->
+<style>
+.process{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:40px;counter-reset:step}
+.step{padding:20px 16px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.step::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:var(--display);font-weight:900;font-size:26px;color:var(--accent);line-height:1}
+.step h3{font-size:16px;margin-top:10px}.step p{font-size:13px;color:var(--ink-2);margin-top:8px}
+.step .t{display:inline-block;margin-top:10px;font-size:11.5px;font-weight:700;background:var(--accent-soft);color:var(--accent-2);padding:3px 9px;border-radius:999px}
+.prom{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.prom div{border-left:3px solid var(--accent);padding:4px 0 4px 14px;font-size:14.5px;color:var(--ink-2)}.prom b{display:block;color:var(--ink)}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(3,1fr)}}@media (max-width:600px){.steps{grid-template-columns:1fr 1fr}.prom{grid-template-columns:1fr}}
+</style>
+<section class="sec process" id="process">
+  <div class="wrap">
+    <span class="eyebrow">진행 방식</span>
+    <h2 class="h2">납품은 끝이 아니라 시작입니다.</h2>
+    <p class="lead">모든 단계마다 "보고할 수 있는 문서"가 남습니다. 담당자가 바뀌어도 이어 갈 수 있게요.</p>
+    <div class="steps">
+      <div class="step reveal"><h3>문의·현장 미팅</h3><p>목적, 예산 범위, 일정만 알려 주세요. 울산 외 지역도 직접 갑니다.</p><span class="t">1~3일</span></div>
+      <div class="step reveal"><h3>채널 전수조사</h3><p>기존 채널 데이터로 성격과 문제점을 진단합니다. 광고·이벤트로 자생력을 잃은 채널도 여기서 잡힙니다.</p><span class="t">1주</span></div>
+      <div class="step reveal"><h3>기획 제안서</h3><p>후킹 장면, 시놉시스 2안, 레퍼런스, 산출내역서를 한 세트로 드립니다.</p><span class="t">1주</span></div>
+      <div class="step reveal"><h3>촬영·편집</h3><p>자체 장비(드론·시네마 카메라)와 내부 인력. 시사 2회, 수정 범위는 계약서에 명시.</p><span class="t">3~4주</span></div>
+      <div class="step reveal"><h3>공개 + 숏폼 바이럴</h3><p>본편 공개 후 숏폼 재가공을 순차 게시해 광고 없이 확산시킵니다.</p><span class="t">공개 주</span></div>
+      <div class="step reveal"><h3>집요한 사후관리</h3><p>댓글 모니터링, 썸네일·제목 A/B 테스트, 성과 그래프 추적 후 리포트.</p><span class="t">4주</span></div>
+    </div>
+    <div class="prom">
+      <div><b>원본·저작권</b>영상 원본과 2차 활용 권리를 기관에 귀속하는 것을 기본으로 합니다.</div>
+      <div><b>출연자·음원</b>초상권 동의서와 음원 라이선스를 납품 서류에 포함합니다.</div>
+      <div><b>보고 양식</b>기관이 쓰는 보고서 양식이 있으면 거기에 맞춰 드립니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 지역 ===== -->
+<style>
+.region .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+.region .card{padding:20px 22px}
+.region .card.base{background:var(--accent);border-color:var(--accent);color:#fff}
+.region h3{font-size:17px;display:flex;justify-content:space-between;align-items:baseline}
+.region h3 small{font-family:var(--body);font-weight:600;font-size:11.5px;color:var(--ink-3);letter-spacing:.06em}.region .base h3 small{color:rgba(255,255,255,.85)}
+.region p{margin-top:8px;font-size:14.5px;color:var(--ink-2)}.region .base p{color:#fff}
+@media (max-width:900px){.region .grid{grid-template-columns:1fr 1fr}}@media (max-width:520px){.region .grid{grid-template-columns:1fr}}
+</style>
+<section class="sec region" id="region">
+  <div class="wrap">
+    <span class="eyebrow">울산에서 전국으로</span>
+    <h2 class="h2">'노잼도시' 울산부터 바꿨습니다.<br>다음은 당신의 지역입니다.</h2>
+    <p class="lead">더 많은 용역보다 확실한 브랜딩 성공 사례 하나를 먼저 만들었습니다. 지금은 같은 팀이 기획부터 촬영·편집까지 전국으로 직접 갑니다. 외주로 돌리지 않습니다.</p>
+    <div class="grid">
+      <article class="card base reveal"><h3>울산 <small>HOME</small></h3><p>울주군 · 남구 · 중구 · 북구 · 울산광역시 · 울산경찰청</p></article>
+      <article class="card reveal"><h3>경남 <small>SOUTH</small></h3><p>거제시 · 양산시 · 통영시</p></article>
+      <article class="card reveal"><h3>경북 <small>EAST</small></h3><p>영주시 · 상주시 · 구미시 · 포항시 · 경주(진행 예정)</p></article>
+      <article class="card reveal"><h3>전북·전남 <small>WEST</small></h3><p>김제시 · 전남광주통합특별시</p></article>
+      <article class="card reveal"><h3>충북 <small>CENTER</small></h3><p>제천시 · 괴산군</p></article>
+      <article class="card reveal"><h3>강원 <small>NORTH</small></h3><p>원주시 · 양양군</p></article>
+      <article class="card reveal"><h3>중앙부처 <small>GOV</small></h3><p>산림청 (산불예방 협업)</p></article>
+      <article class="card reveal"><h3>기업 <small>BRAND</small></h3><p>무신사 스탠다드 외</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<style>
+.faq{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.faq .list{margin-top:40px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;display:flex;justify-content:space-between;gap:20px;font-weight:700;font-size:17px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:26px;line-height:1;color:var(--accent);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{padding:0 0 20px;color:var(--ink-2);max-width:70ch;font-size:15px}
+</style>
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <span class="eyebrow">담당 공무원이 자주 묻는 질문</span>
+    <h2 class="h2">계약 전에 궁금한 것들.</h2>
+    <div class="list">
+      <details class="reveal" open><summary>예산이 크지 않아도 가능한가요?</summary><div class="a">가능합니다. 단건 시그니처 영상이나 숏폼 중심 운영으로 시작하는 기관이 많습니다. 예산 범위를 먼저 알려 주시면 그 안에서 가장 효과가 큰 구성을 제안드립니다. 규모를 키우는 건 첫 편이 성과를 낸 다음에 해도 늦지 않습니다.</div></details>
+      <details class="reveal"><summary>광고 집행은 아예 안 하나요?</summary><div class="a">기본 방향은 아닙니다. 광고 조회수는 평균 시청시간을 낮추고 채널이 엉뚱한 시청자를 학습하게 만들어, 장기적으로 채널을 약하게 합니다. 다만 기관이 요청하시면 협의를 통해 조율하고, 바뀐 방향에 맞춰 최적의 결과를 냅니다.</div></details>
+      <details class="reveal"><summary>계약 방식은 어떻게 되나요?</summary><div class="a">수의계약, 입찰, 정부광고(한국언론진흥재단 경유) 방식 모두 진행해 본 경험이 있습니다. 기관의 회계 기준과 예산 과목에 맞춰 견적서·산출내역서·과업지시서 초안을 함께 준비해 드립니다. 세부 절차는 기관별로 달라 담당자분과 확인하며 진행합니다.</div></details>
+      <details class="reveal"><summary>제작 기간은 얼마나 걸리나요?</summary><div class="a">시그니처 영상 1편 기준 통상 6~8주입니다. 축제·행사처럼 날짜가 정해진 건은 역산해서 일정표를 먼저 드리고, 촬영 가능일을 함께 확정합니다.</div></details>
+      <details class="reveal"><summary>수정은 몇 번까지 되나요?</summary><div class="a">기본 시사 2회, 수정 2회이며 계약서에 명시합니다. 시사 단계에서 담당 부서와 결재권자가 함께 보실 수 있게 공유 링크로 드려서, 수정 요청이 한 번에 모이도록 합니다.</div></details>
+      <details class="reveal"><summary>성과는 어떻게 보고할 수 있나요?</summary><div class="a">공개 후 4주 시점에 조회·도달·반응·보도 현황을 정리한 성과 리포트를 드립니다. 기관이 쓰는 보고서 양식이 있으면 그 양식으로 맞춰 드리며, 결재 첨부가 가능하도록 1~2장으로 압축한 요약본도 함께 드립니다.</div></details>
+      <details class="reveal"><summary>영상 저작권과 출연자 동의는 어떻게 처리되나요?</summary><div class="a">영상 원본과 2차 활용 권리는 기관 귀속을 기본으로 하고, 출연자 초상권 동의서와 음원 라이선스 증빙을 납품 서류에 포함합니다. 언론 제공, 타 부서 활용 등도 자유롭게 쓰실 수 있도록 정리해 드립니다.</div></details>
+      <details class="reveal"><summary>울산 밖 지역도 가능한가요? 출장비는요?</summary><div class="a">전북 김제, 충북 제천·괴산, 강원 원주, 경남 거제·양산, 경북 구미·포항 등 전국에서 진행하고 있습니다. 출장비는 견적에 포함해 투명하게 산출하며, 별도로 추가 청구하지 않습니다.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 회사 ===== -->
+<style>
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bg-2)}
+.stat b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;color:var(--accent-2)}
+.stat span{font-size:12.5px;color:var(--ink-2)}
+.timeline{margin-top:22px;display:grid;gap:10px;font-size:14.5px;color:var(--ink-2)}
+.timeline div{display:grid;grid-template-columns:60px 1fr;gap:12px}.timeline b{color:var(--accent-2);font-family:var(--display)}
+@media (max-width:900px){.about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">회사</span>
+      <h2 class="h2">밑에서부터 올라온<br>근거 있는 자신감.</h2>
+      <p class="lead">2024년 울산에서 시작해 인스타그램 숏폼부터 맨땅에 헤딩하듯 배웠습니다. 공공기관 콘텐츠만 파고든 덕분에 공무원이 어떤 문장으로 결재를 올리는지, 어떤 장면이 시민에게 닿는지 둘 다 압니다. 기획·촬영·편집·운영 전부 내부 인력으로 합니다.</p>
+      <div class="timeline">
+        <div><b>2024</b><span>회사 설립. 울주군 인스타그램 숏폼으로 울산 지자체 SNS 조회수 1위(1,530만). 오가닉 900만 회.</span></div>
+        <div><b>2025</b><span>유튜브 롱폼 진출 즉시 바이럴. 옹기축제·고래축제·산불예방 영상. 1,600만 회(오가닉 1,000만).</span></div>
+        <div><b>2026</b><span>남구 롤러코스터 영상 전국 보도. 김제·제천·괴산·거제·구미 등 전국 확장, 기업 브랜디드 시작.</span></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b class="num" data-count="2024">2024</b><span>설립 (울산)</span></div>
+      <div class="stat reveal"><b class="num" data-count="7" data-suffix="명">7명</b><span>전원 내부 인력</span></div>
+      <div class="stat reveal"><b class="num" data-count="15" data-suffix="+">15+</b><span>함께한 지자체·기관</span></div>
+      <div class="stat reveal"><b class="num" data-count="37" data-suffix="편">37편</b><span>공개 포트폴리오</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 보고용 1장 요약 ===== -->
+<style>
+.one{background:var(--bg-2);border-top:1px solid var(--line)}
+.one .sheet{margin-top:36px;background:#fff;color:#141416;border-top:6px solid var(--accent);border-radius:10px;padding:clamp(22px,4vw,44px);max-width:860px;box-shadow:0 20px 60px rgba(0,0,0,.4);font-size:14px;line-height:1.55}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;border-bottom:2px solid #141416;padding-bottom:12px}
+.sheet .top h3{font-size:21px}.sheet .top small{font-size:12px;color:#8a8b92}
+.sheet dl{display:grid;grid-template-columns:116px 1fr;gap:9px 16px;margin-top:16px}
+.sheet dt{font-weight:700;color:#c94500;font-size:12.5px;padding-top:2px}.sheet dd ul{padding-left:18px}
+.sheet .act{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.sheet .btn{background:#141416;color:#fff}.sheet .msg{font-size:12.5px;color:#55565c}
+@media (max-width:600px){.sheet dl{grid-template-columns:1fr;gap:4px}.sheet dt{margin-top:10px}}
+</style>
+<section class="sec one" id="onepager">
+  <div class="wrap">
+    <span class="eyebrow">보고용 1장 요약</span>
+    <h2 class="h2">내부 검토 자료에<br>그대로 붙여 넣으세요.</h2>
+    <p class="lead">담당자가 "이 업체 어때요?"에 답할 때 쓰는 요약입니다. 복사해서 메일·보고서에 바로 붙일 수 있습니다.</p>
+    <article class="sheet reveal" id="sheet">
+      <div class="top"><div><h3>이상한콘텐츠 업체 요약</h3><small>정부·공공기관 전문 시그니처 영상·SNS 콘텐츠 제작</small></div><small>2026.12 기준</small></div>
+      <dl>
+        <dt>개요</dt><dd>2024년 설립, 울산 소재. 대표 이재준. 기획·촬영·편집·SNS 운영 전원 내부 인력 7명.</dd>
+        <dt>전문 분야</dt><dd>지자체·공공기관 정책·관광·축제·행정 홍보영상, 유튜브·인스타그램 채널 운영, 숏폼 재가공.</dd>
+        <dt>차별점</dt><dd><ul><li>첫 1~3초 후킹 중심 기획, B급 유머 × 시네마틱 연출</li><li>광고 조회수 구매·댓글 이벤트·무기획 유명인 섭외를 하지 않음. 오가닉 확산 구조 설계</li><li>납품 후 댓글 모니터링·A/B 테스트·성과 리포트 제공 (결재 첨부 가능)</li></ul></dd>
+        <dt>대표 성과</dt><dd><ul><li>울산 남구 롤러코스터 줌회의: 인스타 640만 · 유튜브 340만 · 쇼츠 122만, 광고비 0원, YTN·한국일보 등 전국 보도</li><li>울주군 과즙 폭발 울주배 릴스 1,580만 · 회의 중 멈춘척 900만 (울산 지자체 숏폼 1위)</li><li>울주군 옹기맨(퉁퉁퉁 사후르) 유튜브 86만·인스타 250만, 2차 콘텐츠 900만, 충주맨 패러디 · 전국 보도</li><li>김제시 240만 · 양산시 220만 · 괴산군 230만 · 제천시 140만 (전국 확장 사례)</li></ul></dd>
+        <dt>주요 고객</dt><dd>울주군, 울산 남구·중구·북구, 울산광역시, 김제시, 원주시, 영주시, 상주시, 거제시, 양산시, 제천시, 괴산군, 구미시, 포항시, 양양군, 전남광주통합특별시, 울산경찰청, 산림청 등</dd>
+        <dt>상품</dt><dd>시그니처 영상 1편 / 연간 시그니처 패키지(연 4편) / SNS 채널 운영 + 숏폼 (월 단위)</dd>
+        <dt>계약 방식</dt><dd>수의계약 · 입찰 · 정부광고(언론진흥재단 경유) 경험 보유. 견적서·산출내역서 제공.</dd>
+        <dt>연락처</dt><dd>대표 이재준 · 010-4010-9043 · leejjun28@gmail.com · 사업자등록번호 197-06-02852</dd>
+      </dl>
+      <div class="act"><button class="btn" id="copySheet">요약 텍스트 복사</button><span class="msg" id="copyMsg">복사하면 메일이나 한글 문서에 바로 붙여 넣을 수 있습니다.</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===== 문의 ===== -->
+<style>
+.contact{background:linear-gradient(180deg,var(--bg),#160c05)}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px)}
+.side .big{font-family:var(--display);font-weight:900;font-size:clamp(40px,5.6vw,76px);line-height:1;letter-spacing:-.03em;margin-top:16px}
+.side .big em{font-style:normal;color:var(--accent)}
+.side .ways{margin-top:26px;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}.side .ways b{color:#fff;display:inline-block;min-width:64px}
+form{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.f{display:grid;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.f input,.f textarea,.f select{font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.f textarea{min-height:100px;resize:vertical}
+fieldset{border:0;display:grid;gap:8px}legend{font-size:12.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{cursor:pointer;position:relative}.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:8px 13px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600;background:var(--bg)}
+.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--ink-2)}.agree input{margin-top:4px;width:16px;height:16px;accent-color:var(--accent)}
+.submit{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.result{display:none;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:14px;font-size:13.5px;white-space:pre-wrap;line-height:1.55}.result.show{display:block}
+@media (max-width:900px){.contact .wrap,.row2{grid-template-columns:1fr}}
+</style>
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="side">
+      <span class="eyebrow">견적·문의</span>
+      <p class="big">지금이 가장<br>저렴한<br><em>이상한콘텐츠.</em></p>
+      <p class="lead">아직 정해진 게 없어도 괜찮습니다. 목적과 예산 범위만 적어 주시면, 비슷한 기관 사례와 함께 2영업일 안에 회신드립니다.</p>
+      <div class="ways"><div><b>전화</b> 010-4010-9043</div><div><b>이메일</b> leejjun28@gmail.com</div><div><b>주소</b> 울산광역시 (상세 주소 입력 예정)</div></div>
+    </div>
+    <form id="inq" novalidate>
+      <div class="row2">
+        <label class="f" for="org">기관명 · 부서<input id="org" name="org" placeholder="예: 울산 남구청 홍보담당관" required></label>
+        <label class="f" for="name">담당자 성함 · 직급<input id="name" name="name" placeholder="예: 김철수 주무관" required></label>
+      </div>
+      <div class="row2">
+        <label class="f" for="phone">연락처<input id="phone" name="phone" type="tel" placeholder="010-0000-0000"></label>
+        <label class="f" for="email">이메일<input id="email" name="email" type="email" placeholder="name@korea.kr" required></label>
+      </div>
+      <fieldset><legend>필요한 콘텐츠 (복수 선택)</legend><div class="chips">
+        <label><input type="checkbox" name="type" value="시그니처 영상"><span>시그니처 영상</span></label><label><input type="checkbox" name="type" value="연간 패키지"><span>연간 패키지</span></label><label><input type="checkbox" name="type" value="SNS 채널 운영"><span>SNS 채널 운영</span></label><label><input type="checkbox" name="type" value="숏폼·카드뉴스"><span>숏폼·카드뉴스</span></label><label><input type="checkbox" name="type" value="축제·행사"><span>축제·행사</span></label><label><input type="checkbox" name="type" value="기업 브랜디드"><span>기업 브랜디드</span></label><label><input type="checkbox" name="type" value="아직 모르겠음"><span>아직 모르겠음</span></label>
+      </div></fieldset>
+      <fieldset><legend>예산 범위</legend><div class="chips">
+        <label><input type="radio" name="budget" value="1천만원 미만"><span>1천만원 미만</span></label><label><input type="radio" name="budget" value="1~3천만원"><span>1~3천만원</span></label><label><input type="radio" name="budget" value="3~5천만원"><span>3~5천만원</span></label><label><input type="radio" name="budget" value="5천만~1억원"><span>5천만~1억원</span></label><label><input type="radio" name="budget" value="1억원 이상"><span>1억원 이상</span></label><label><input type="radio" name="budget" value="미정"><span>미정</span></label>
+      </div></fieldset>
+      <div class="row2">
+        <label class="f" for="when">희망 시기<select id="when" name="when"><option>미정</option><option>1개월 이내</option><option>1~3개월</option><option>3~6개월</option><option>내년 예산 편성 검토 중</option></select></label>
+        <label class="f" for="how">알게 된 경로<select id="how" name="how"><option>검색</option><option>다른 기관 소개</option><option>유튜브·인스타그램에서 영상 보고</option><option>언론 보도</option><option>기타</option></select></label>
+      </div>
+      <label class="f" for="msg">내용<textarea id="msg" name="msg" placeholder="목적이나 상황만 적어 주셔도 됩니다. 예) 내년 봄 축제 홍보, 작년엔 조회수가 안 나왔음."></textarea></label>
+      <label class="agree"><input type="checkbox" id="agree" required> 문의 회신을 위한 개인정보(성함·연락처·이메일) 수집·이용에 동의합니다. 회신 완료 후 파기합니다.</label>
+      <div class="submit"><button class="btn accent" type="submit">문의 내용 만들기</button><span style="font-size:12.5px;color:var(--ink-3)">시안 단계라 전송 대신 문의 내용을 정리해 드립니다. 실제 사이트에서는 바로 접수됩니다.</span></div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ===== 푸터 ===== -->
+<style>
+.ft{background:#060607;color:rgba(255,255,255,.65);padding:56px 0 28px;font-size:13.5px;border-top:1px solid var(--line)}
+.ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}
+.ft h4{color:#fff;font-size:11.5px;letter-spacing:.1em;margin-bottom:12px;font-family:var(--body);font-weight:700}
+.ft ul{list-style:none;display:grid;gap:8px}.ft .logo{color:#fff}.ft .slogan{margin-top:14px;max-width:30ch;color:rgba(255,255,255,.55)}
+.ft .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:rgba(255,255,255,.4)}
+.ft a:hover{color:var(--accent-2)}
+@media (max-width:900px){.ft .cols{grid-template-columns:1fr 1fr}}@media (max-width:520px){.ft .cols{grid-template-columns:1fr}}
+</style>
+<footer class="ft">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#top"><span class="mark" aria-hidden="true">!</span>이상한콘텐츠</a><p class="slogan">사람들의 머릿속에 각인시키다.</p></div>
+      <div><h4>COMPANY</h4><ul><li>이상한콘텐츠</li><li>대표 이재준</li><li>사업자등록번호 197-06-02852</li></ul></div>
+      <div><h4>OFFICE</h4><ul><li>울산광역시 (상세 주소 입력 예정)</li><li>전국 출장 가능</li></ul></div>
+      <div><h4>CONTACT</h4><ul><li>010-4010-9043</li><li>leejjun28@gmail.com</li><li><a href="https://www.youtube.com/@%EC%9D%B4%EC%83%81%ED%95%9C%EC%BD%98%ED%85%90%EC%B8%A0" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="https://app.notion.com/p/leesanghan/21f50859fc588054a8ecea4965e80b58" target="_blank" rel="noopener">포트폴리오 전체 (Notion) ↗</a></li><li><a href="#">Instagram (링크 입력 예정)</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2024–2026 이상한콘텐츠. All rights reserved.</span><a href="#top">맨 위로 ↑</a></div>
+  </div>
+</footer>
+
+<!-- ===== 플레이어 모달 ===== -->
+<style>
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .box{width:min(1100px,100%);background:#000;border-radius:12px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+.modal .frame{aspect-ratio:16/9;background:#000;position:relative}
+.modal iframe{width:100%;height:100%;border:0}
+.modal .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;font-size:14px;background:var(--bg-2)}
+.modal .bar a{color:var(--accent-2);font-weight:700}
+.modal .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;display:grid;place-items:center;z-index:3}
+.modal .fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--ink-2);font-size:14px}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="영상 재생">
+  <div class="box">
+    <div class="frame" id="frame"><button class="x" id="mClose" aria-label="닫기">×</button></div>
+    <div class="bar"><span id="mTitle"></span><a id="mLink" href="#" target="_blank" rel="noopener">YouTube에서 열기 ↗</a></div>
+  </div>
+</div>
+
+<script>
+var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사후르", "org": "울주군", "yt": "86만", "ig": "250만", "link": "https://www.youtube.com/watch?v=NCD-zEIbEBA", "tag": "축제"}, {"id": "p02", "t": "롤러코스터 타고 줌하면 눈치챌까?", "org": "울산 남구", "yt": "340만", "sh": "122만", "ig": "640만", "link": "https://www.youtube.com/watch?v=pvumkIDI4xM", "tag": "관광"}, {"id": "p03", "t": "저 매국노 아닙니다.", "org": "김제시", "yt": "240만", "ig": "250만", "link": "https://www.youtube.com/watch?v=ZNDuC8WxwJo", "tag": "관광"}, {"id": "p04", "t": "(no ai) GTA 게임 패러디", "org": "울산 남구", "yt": "82만", "ig": "230만", "link": "https://www.youtube.com/watch?v=p_oIp6fi3qY", "tag": "축제"}, {"id": "p05", "t": "2026 고래축제가 망한 이유", "org": "울산 남구", "yt": "52만", "ig": "88만", "link": "https://www.youtube.com/watch?v=fTHUtHvAUe4", "tag": "축제"}, {"id": "p06", "t": "구미라면축제", "org": "구미시", "yt": "30만", "link": "https://www.youtube.com/watch?v=LjSE40SejAM", "tag": "축제"}, {"id": "p07", "t": "괴산군 어르신의 하루", "org": "괴산군", "ig": "230만", "link": "https://www.instagram.com/reel/Dck7_c6hgmT/", "tag": "관광"}, {"id": "p08", "t": "하진솔의 씨ㅍ18% 할인", "org": "양산시", "yt": "20만", "ig": "220만", "link": "https://www.youtube.com/watch?v=lZK8Khb_4k8", "tag": "정책"}, {"id": "p09", "t": "전남광주통합특별시 반도체", "org": "전남광주통합특별시", "yt": "16만", "ig": "113만", "link": "https://www.instagram.com/reel/DfZBdEDPdsY/", "tag": "정책"}, {"id": "p10", "t": "청풍호 벚꽃축제", "org": "제천시", "ig": "140만", "link": "https://www.instagram.com/reel/DWYb2ujgcQB/", "tag": "축제"}, {"id": "p11", "t": "유퀴즈 출연 신청서", "org": "울산 남구", "yt": "22만", "link": "https://www.youtube.com/watch?v=aNmiHacvisA", "tag": "시리즈"}, {"id": "p12", "t": "과즙 폭발 울주배", "org": "울주군", "ig": "1580만", "link": "https://www.instagram.com/reel/C_kOZcNRawu/", "tag": "특산물"}, {"id": "p13", "t": "중요한 회의 중에 멈춘척하기", "org": "울주군", "ig": "900만", "link": "https://www.instagram.com/reel/C6Alf5QoNbT/", "tag": "정책"}, {"id": "p14", "t": "옹기맨 극장판", "org": "울주군", "yt": "13만", "link": "https://www.youtube.com/watch?v=3yQFzyjz9SE", "tag": "시리즈"}, {"id": "p15", "t": "일방적인 협업 x 충주", "org": "울주군", "yt": "56만", "link": "https://www.youtube.com/watch?v=COaYwnVdKbA", "tag": "시리즈"}, {"id": "p16", "t": "옹기맨 동상을 본 외국인 반응", "org": "울주군", "ig": "130만", "link": "https://www.instagram.com/reel/DSynlVJDPt2/", "tag": "시리즈"}, {"id": "p17", "t": "갈 데까지 가버린 한국 애니 근황", "org": "울산 남구", "ig": "135만", "link": "https://www.youtube.com/watch?v=xRViy3NHLbE", "tag": "관광"}, {"id": "p18", "t": "해리케인 in 간절곶", "org": "울주군", "ig": "350만", "link": "https://www.instagram.com/reel/DEChRlnya3B/", "tag": "관광"}, {"id": "p19", "t": "거제 야호~", "org": "거제시", "yt": "15만", "link": "https://www.youtube.com/watch?v=KrpxjZ3ZDrc", "tag": "관광"}, {"id": "p20", "t": "체포 되었습니다..", "org": "울주군", "yt": "11만", "link": "https://www.youtube.com/watch?v=S3rwOj1i5-Q", "tag": "정책"}, {"id": "p21", "t": "산불 1인칭 시점", "org": "울주군 × 산림청", "yt": "22만", "link": "https://www.youtube.com/watch?v=QrniWHZyUhI", "tag": "안전"}, {"id": "p22", "t": "이수지 불법 공유 영상", "org": "울산 남구", "ig": "40만", "link": "https://www.instagram.com/reel/DSuX7RKEWiJ/", "tag": "축제"}, {"id": "p23", "t": "2026 애플 신제품 발표 (현장반응)", "org": "울산 남구", "yt": "17만", "link": "https://www.youtube.com/watch?v=S2SxGqgkg5A", "tag": "정책"}, {"id": "p24", "t": "호러페스티벌", "org": "울산 남구", "ig": "50만", "link": "https://www.instagram.com/reel/DcA63rzREoq/", "tag": "축제"}], "ads": [{"id": "a01", "t": "Harry Ulju (해리울주)", "sub": "해리포터 in 울주군", "org": "울주군", "link": "https://youtu.be/0bpsm0UMkwU"}, {"id": "a02", "t": "영남알프스 완등인증 사업", "sub": "누구나 완등할 수 있는 곳, 영남알프스", "org": "울주군", "link": "https://www.youtube.com/watch?v=n_OyAseFL7A"}, {"id": "a03", "t": "울주10경", "sub": "압도되는 자연경관을 만나다", "org": "울주군", "link": "https://www.youtube.com/watch?v=jQRpKLti__o"}, {"id": "a04", "t": "성남원도심", "sub": "지역 아티스트와 함께한 원도심 살리기 프로젝트", "org": "울산 중구", "link": "https://www.youtube.com/watch?v=NOPPAdWQimo"}, {"id": "a05", "t": "18년만의 재개장, 송도해수욕장", "sub": "‘무한궤도-그대에게’로 잇는 과거와 현재", "org": "포항시", "link": "https://www.youtube.com/watch?v=jNsbK204fqU"}, {"id": "a06", "t": "척척기동대", "sub": "실화를 바탕으로 제작한 감동 정책 스토리", "org": "울산 중구", "link": "https://www.youtube.com/watch?v=LTHk8UNfF5I"}, {"id": "a07", "t": "소상공인 자금특례보증", "sub": "소상공인 대출의 진입장‘벽’을 낮춰드립니다", "org": "울산 중구", "link": "https://www.youtube.com/watch?v=-KfIKo9OVAU"}, {"id": "a08", "t": "1월 1일에, 1등으로 해보다", "sub": "1등으로 해 뜨는 간절곶 브랜딩", "org": "울주군", "link": "https://www.youtube.com/watch?v=L6d2pVTvEgk"}], "sns": [{"id": "s01", "t": "연암정원", "ig": "40만", "link": "https://www.instagram.com/reel/DLo6BBITqhb/"}, {"id": "s02", "t": "진장동 쇼핑단지", "ig": "82만", "link": "https://www.instagram.com/reel/DRwMkc7jzu8/"}, {"id": "s03", "t": "강동 몽돌해변 드라이브 코스", "ig": "65만", "link": "https://www.instagram.com/reel/DR4EPg2Dwz9/"}, {"id": "s04", "t": "토요불꽃놀이", "ig": "15만", "link": "https://www.instagram.com/reel/DHalVpDygxJ/"}, {"id": "s05", "t": "정월대보름 스케치", "ig": "22만", "link": "https://www.instagram.com/reel/DGCU3RBT8cB/"}], "press": [{"d": "2026.06.27", "m": "인사이트", "t": "상탈 하고 항아리로 쏙... 옹기 축제 홍보하려고 '옹기맨' 돼버린 공무원의 열정", "u": "https://www.insight.co.kr/news/552231", "p": "울주군 옹기맨"}, {"d": "2026.06.16", "m": "경상일보", "t": "'롤러코스터 타고 줌회의' 남구 공무원 영상 대박", "u": "https://v.daum.net/v/20260616002340069", "p": "울산 남구 롤러코스터"}, {"d": "2026.06.15", "m": "오마이뉴스", "t": "울산 남구 공무원이 만든 관광 홍보 영상, 600만 조회수에 '깜짝'", "u": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003243265", "p": "울산 남구 롤러코스터"}, {"d": "2026.06.15", "m": "울산뉴스넷", "t": "울산 남구 '롤러코스터 타고 줌회의한 공무원' 영상 대박.. SNS 조회수 600만 돌파", "u": "https://ulsannews.net/15037", "p": "울산 남구 롤러코스터"}, {"d": "2026.06", "m": "한국일보", "t": "제2의 충주맨 등극?… '롤러코스터 화상 회의' 공무원 영상, 대박 났다", "u": "https://v.daum.net/v/3aM3yHHldP", "p": "울산 남구 롤러코스터"}, {"d": "2026.06.12", "m": "YTN", "t": "[지금이뉴스] 롤러코스터 타고 줌회의… 울산 남구 고래방송국 영상에 누리꾼 폭발적 반응", "u": "https://www.ytn.co.kr/_ln/0134_202606120918377583", "p": "울산 남구 롤러코스터"}, {"d": "2025.05.10", "m": "서울신문", "t": "'울주 옹기맨' 전국구 스타 부상…유튜브 조회 60만 돌파", "u": "https://news.nate.com/view/20250509n38255", "p": "울주군 옹기맨"}, {"d": "2025.05.09", "m": "뉴시스", "t": "\"밈 황제들의 대결\"…울주군 '옹기맨' 패러디한 충주맨", "u": "https://news.nate.com/view/20250509n01181", "p": "울주군 옹기맨"}, {"d": "2025.05.08", "m": "뉴시스", "t": "울주 옹기맨, 전국구 스타됐다…유튜브 조회 55만회", "u": "https://www.newsis.com/view/NISX20250508_0003167235", "p": "울주군 옹기맨"}, {"d": "2025.05.08", "m": "경상일보", "t": "옹기축제 끝났지만 '옹기맨' 인기 전국 강타", "u": "https://www.ksilbo.co.kr/news/articleView.html?idxno=1026688", "p": "울주군 옹기맨"}, {"d": "2025.05.08", "m": "울산매일", "t": "울산옹기축제 끝나도 '옹기맨' 인기는 '고공행진'", "u": "https://www.iusm.co.kr/news/articleView.html?idxno=1051141", "p": "울주군 옹기맨"}, {"d": "2025.05.08", "m": "인사이트", "t": "공무원 극한직업이네... 웃통 벗고 투표함 들어간 충주맨, 울산 '옹기맨'에 맞수", "u": "https://www.insight.co.kr/news/502036", "p": "울주군 옹기맨"}], "imgs": {"p01": "img/p01.jpg", "p02": "img/p02.jpg", "p03": "img/p03.jpg", "p04": "img/p04.jpg", "p05": "img/p05.jpg", "p06": "img/p06.jpg", "p07": "img/p07.jpg", "p08": "img/p08.jpg", "p09": "img/p09.jpg", "p10": "img/p10.jpg", "p11": "img/p11.jpg", "p12": "img/p12.jpg", "p13": "img/p13.jpg", "p14": "img/p14.jpg", "p15": "img/p15.jpg", "p16": "img/p16.jpg", "p17": "img/p17.jpg", "p18": "img/p18.jpg", "p19": "img/p19.jpg", "p20": "img/p20.jpg", "p21": "img/p21.jpg", "p22": "img/p22.jpg", "p23": "img/p23.jpg", "p24": "img/p24.jpg", "a01": "img/a01.jpg", "a02": "img/a02.jpg", "a03": "img/a03.jpg", "a04": "img/a04.jpg", "a05": "img/a05.jpg", "a06": "img/a06.jpg", "a07": "img/a07.jpg", "a08": "img/a08.jpg", "s01": "img/s01.jpg", "s02": "img/s02.jpg", "s03": "img/s03.jpg", "s04": "img/s04.jpg", "s05": "img/s05.jpg", "hero": "img/hero.jpg", "c1": "img/c1.jpg", "c2": "img/c2.jpg", "c3": "img/c3.jpg"}};
+(function(){
+  var IMG=DATA.imgs||{};
+  function src(k){return IMG[k]||'';}
+  function ytId(u){var m=(u||'').match(/(?:v=|youtu\.be\/)([\w-]{11})/);return m?m[1]:null;}
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+  function stats(it){var s='';if(it.yt)s+='<span class="c-yt">YouTube '+it.yt+'</span>';if(it.sh)s+='<span class="c-sh">Shorts '+it.sh+'</span>';if(it.ig)s+='<span class="c-ig">Insta '+it.ig+'</span>';return s;}
+  function tile(it,extra){var id=ytId(it.link);var cls='tile'+(id?'':' ext')+(extra||'');
+    return '<a class="'+cls+'" href="'+esc(it.link)+'" target="_blank" rel="noopener"'+(id?' data-yt="'+id+'" data-ptitle="'+esc(it.t)+'"':'')+'><img src="'+src(it.id)+'" alt="'+esc(it.t)+'" loading="lazy"><span class="pl" aria-hidden="true"></span><span class="ov"><span class="org">'+esc(it.org||'')+'</span><span class="t">'+esc(it.t)+(it.sub?'<br><small style="font-weight:500;opacity:.8">'+esc(it.sub)+'</small>':'')+'</span><span class="st">'+stats(it)+'</span></span></a>';}
+  function toNum(v){if(!v)return 0;return parseFloat(v)*(v.indexOf('억')>-1?10000:1);}
+  function best(it){return Math.max(toNum(it.yt),toNum(it.ig),toNum(it.sh));}
+
+  // 배경·사례 이미지
+  document.querySelectorAll('[data-bg]').forEach(function(el){el.style.backgroundImage='url("'+src(el.dataset.bg)+'")';});
+  document.querySelectorAll('img[data-img]').forEach(function(el){el.src=src(el.dataset.img);});
+
+  // 레일 채우기
+  var sig=DATA.signature||[],ads=DATA.ads||[],sns=DATA.sns||[];
+  var top=sig.slice().sort(function(a,b){return best(b)-best(a);}).slice(0,10);
+  document.getElementById('railTop').innerHTML=top.map(function(it,i){var id=ytId(it.link);return '<a class="tile'+(id?'':' ext')+'" href="'+esc(it.link)+'" target="_blank" rel="noopener"'+(id?' data-yt="'+id+'" data-ptitle="'+esc(it.t)+'"':'')+'><span class="rank" aria-hidden="true">'+(i+1)+'</span><span class="pic"><img src="'+src(it.id)+'" alt="'+esc(it.t)+'" loading="lazy"><span class="pl" aria-hidden="true"></span><span class="ov"><span class="org">'+esc(it.org)+'</span><span class="t">'+esc(it.t)+'</span><span class="st">'+stats(it)+'</span></span></span></a>';}).join('');
+  document.getElementById('railSig').innerHTML=sig.map(function(it){return tile(it);}).join('');
+  document.getElementById('railUlju').innerHTML=sig.filter(function(it){return it.org.indexOf('울주군')===0;}).map(function(it){return tile(it);}).join('');
+  document.getElementById('railNamgu').innerHTML=sig.filter(function(it){return it.org==='울산 남구';}).map(function(it){return tile(it);}).join('');
+  document.getElementById('railNation').innerHTML=sig.filter(function(it){return it.org.indexOf('울')!==0;}).sort(function(a,b){return best(b)-best(a);}).map(function(it){return tile(it);}).join('');
+  document.getElementById('railAds').innerHTML=ads.map(function(it){return tile(it);}).join('');
+  document.getElementById('railSns').innerHTML=sns.map(function(it){return tile(it,' tall');}).join('');
+
+  // 레일 버튼 + 키보드
+  document.querySelectorAll('.row').forEach(function(row){var rail=row.querySelector('.rail');
+    row.querySelectorAll('.rbtn').forEach(function(b){b.addEventListener('click',function(){rail.scrollBy({left:(b.classList.contains('next')?1:-1)*rail.clientWidth*.85,behavior:'smooth'});});});
+    rail.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:(e.key==='ArrowRight'?1:-1)*rail.clientWidth*.85,behavior:'smooth'});}});});
+
+  // 플레이어 모달
+  var modal=document.getElementById('modal'),frame=document.getElementById('frame'),mTitle=document.getElementById('mTitle'),mLink=document.getElementById('mLink'),mClose=document.getElementById('mClose');
+  function openPlayer(id,title,start){
+    frame.querySelectorAll('iframe,.fallback').forEach(function(n){n.remove();});
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1'+(start?'&start='+start:'');f.title=title||'YouTube';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;
+    var fb=document.createElement('div');fb.className='fallback';fb.textContent='영상이 보이지 않으면 아래 "YouTube에서 열기"를 눌러 주세요.';
+    frame.appendChild(fb);frame.appendChild(f);
+    mTitle.textContent=title||'';mLink.href='https://www.youtube.com/watch?v='+id;modal.classList.add('open');document.body.style.overflow='hidden';mClose.focus();}
+  function closePlayer(){modal.classList.remove('open');frame.querySelectorAll('iframe,.fallback').forEach(function(n){n.remove();});document.body.style.overflow='';}
+  mClose.addEventListener('click',closePlayer);modal.addEventListener('click',function(e){if(e.target===modal)closePlayer();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlayer();});
+  document.addEventListener('click',function(e){
+    var p=e.target.closest('[data-play]');if(p){openPlayer(p.dataset.play,p.dataset.ptitle,p.dataset.start);return;}
+    var t=e.target.closest('.tile[data-yt]');if(t){e.preventDefault();openPlayer(t.dataset.yt,t.dataset.ptitle);return;}
+    var y=e.target.closest('.yt[data-id]');if(y&&!y.querySelector('iframe')){var id=y.dataset.id;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1';f.title=y.dataset.title||'YouTube';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;y.appendChild(f);}
+  });
+
+  // 언론 보도
+  var press=DATA.press||[],projects=[];press.forEach(function(p){if(projects.indexOf(p.p)<0)projects.push(p.p);});
+  var tabs=document.getElementById('pressTabs'),plist=document.getElementById('plist');document.getElementById('pressN').textContent=press.length;
+  function renderPress(f){plist.innerHTML=press.filter(function(p){return !f||p.p===f;}).map(function(p){return '<a href="'+esc(p.u)+'" target="_blank" rel="noopener"><span class="d">'+p.d+'</span><span class="m">'+esc(p.m)+'</span><span class="t">'+esc(p.t)+'</span><span class="p">'+esc(p.p)+'</span></a>';}).join('');}
+  tabs.innerHTML='<button class="on" data-f="">전체 '+press.length+'</button>'+projects.map(function(pr){return '<button data-f="'+esc(pr)+'">'+esc(pr)+' '+press.filter(function(p){return p.p===pr;}).length+'</button>';}).join('');
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;tabs.querySelectorAll('button').forEach(function(x){x.classList.remove('on');});b.classList.add('on');renderPress(b.dataset.f);});
+  renderPress('');
+
+  // 헤더
+  var hd=document.getElementById('hd');function onS(){hd.classList.toggle('solid',window.scrollY>40);}window.addEventListener('scroll',onS,{passive:true});onS();
+  var mb=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');}});
+
+  // 리빌 + 카운트업
+  var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-count]').forEach(count);if(e.target.hasAttribute('data-count'))count(e.target);io.unobserve(e.target);}});},{threshold:.15});
+  document.querySelectorAll('.reveal,.kpi,.stats').forEach(function(el){io.observe(el);});
+  function count(el){if(el.dataset.done||mq.matches)return;el.dataset.done=1;var to=+el.dataset.count,pre=el.dataset.prefix||'',suf=el.dataset.suffix||'',t0=null,dur=1300;
+    function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur),v=Math.round(to*(1-Math.pow(1-p,3)));el.textContent=pre+(to>=2000?v:v.toLocaleString('ko-KR'))+suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);}
+
+  // 1장 요약 복사
+  var cb=document.getElementById('copySheet'),cm=document.getElementById('copyMsg');
+  cb.addEventListener('click',function(){var txt=document.getElementById('sheet').innerText.replace(/요약 텍스트 복사[\s\S]*$/,'').trim();
+    navigator.clipboard.writeText(txt).then(function(){cm.textContent='복사했습니다. 메일이나 문서에 붙여 넣으세요.';},function(){cm.textContent='자동 복사가 막혀 있습니다. 텍스트를 드래그해서 복사해 주세요.';});});
+
+  // 문의 폼
+  var form=document.getElementById('inq'),res=document.getElementById('result');
+  form.addEventListener('submit',function(e){e.preventDefault();
+    var miss=['org','name','email'].filter(function(id){return !document.getElementById(id).value.trim();});
+    if(miss.length||!document.getElementById('agree').checked){res.className='result show';res.textContent='기관명, 담당자, 이메일을 입력하고 개인정보 동의에 체크해 주세요.';return;}
+    var fd=new FormData(form),types=fd.getAll('type').join(', ')||'미선택';
+    var body=['[이상한콘텐츠 문의]','기관·부서: '+fd.get('org'),'담당자: '+fd.get('name'),'연락처: '+(fd.get('phone')||'-'),'이메일: '+fd.get('email'),'필요한 콘텐츠: '+types,'예산 범위: '+(fd.get('budget')||'미정'),'희망 시기: '+fd.get('when'),'알게 된 경로: '+fd.get('how'),'내용: '+(fd.get('msg')||'-')].join('\n');
+    res.className='result show';res.textContent='아래 내용이 접수됩니다. (시안에서는 이 내용을 leejjun28@gmail.com 으로 보내 주시면 됩니다)\n\n'+body;res.scrollIntoView({behavior:'smooth',block:'nearest'});});
+})();
+</script>
+</body>
+</html>
