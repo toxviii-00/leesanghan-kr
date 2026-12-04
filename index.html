@@ -471,14 +471,23 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
     var fallback=setTimeout(function(){ // API가 막힌 환경: 일반 iframe
       if(panel.dataset.api)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&start='+st+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.addEventListener('load',function(){f.classList.add('ready');});holder.replaceWith(f);},4000);
     whenYT(function(){clearTimeout(fallback);panel.dataset.api=1;
-      new YT.Player(holder,{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{autoplay:1,mute:1,controls:0,loop:1,playlist:id,start:st,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0},
-        events:{onReady:function(e){var pl=e.target;pl.mute();noCaptions(pl);pl.seekTo(st,true);pl.playVideo();var f=pl.getIframe();f.setAttribute('aria-hidden','true');f.tabIndex=-1;},
-          onStateChange:function(e){var f=e.target.getIframe();if(e.data===YT.PlayerState.PLAYING){f.classList.add('ready');noCaptions(e.target);}}}});});}
+      var touch=window.matchMedia('(hover:none) and (pointer:coarse)').matches,needDelay=true,revealT=null,loopT=null;
+      function hide(f){clearTimeout(revealT);f.classList.remove('ready');}
+      function reveal(f,pl){clearTimeout(revealT);var ms=(touch&&needDelay)?3200:0;needDelay=false;revealT=setTimeout(function(){f.classList.add('ready');noCaptions(pl);},ms);}
+      new YT.Player(holder,{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{autoplay:1,mute:1,controls:0,start:st,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0},
+        events:{onReady:function(e){var pl=e.target;panel._pl=pl;pl.mute();noCaptions(pl);pl.seekTo(st,true);pl.playVideo();var f=pl.getIframe();f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+            // 끝나기 직전에 처음으로 되감아 재생 UI(일시정지/재생 버튼) 없이 이어 붙임
+            loopT=setInterval(function(){try{var d=pl.getDuration(),t=pl.getCurrentTime();if(d>1&&t>d-0.8){pl.seekTo(st,true);}}catch(err){}},250);},
+          onStateChange:function(e){var pl=e.target,f=pl.getIframe(),S=YT.PlayerState;
+            if(e.data===S.PLAYING){reveal(f,pl);}
+            else if(e.data===S.ENDED){hide(f);needDelay=true;pl.seekTo(st,true);pl.playVideo();}
+            else if(e.data===S.PAUSED||e.data===S.CUED||e.data===S.UNSTARTED){hide(f);needDelay=true;if(panel.classList.contains('active'))setTimeout(function(){try{pl.playVideo();}catch(err){}},400);}
+          }}});});}
   function mountAround(panel){mountVideo(panel);var i=panels.indexOf(panel);if(panels[i+1])mountVideo(panels[i+1]);}
 
   // ---- 풀페이지 패널 활성화 / 페이저 ----
   var panels=[].slice.call(document.querySelectorAll('.panel')),pager=document.getElementById('pager'),pcur=pager.querySelector('.cur'),pbar=document.getElementById('pbar'),hd=document.getElementById('hd'),hint=document.getElementById('hint');
-  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);}});},{threshold:[.55]});
+  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);try{if(p._pl&&p._pl.getPlayerState()!==1)p._pl.playVideo();}catch(err){}}});},{threshold:[.55]});
   panels.forEach(function(p){pio.observe(p);});
   mountAround(panels[0]);
 
