@@ -70,7 +70,10 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .ghost-fixed{position:sticky;top:110px;left:var(--gut);height:0;margin:0 0 0 var(--gut);z-index:1;pointer-events:none;transition:color .3s}
 .ghost-fixed.dark{color:rgba(0,0,0,.06)}
 .panel .bg{position:absolute;inset:0;z-index:-2;background:#000 center/cover no-repeat;overflow:hidden}
-.panel .bg::before{content:"";position:absolute;inset:0;background:inherit;animation:kb 16s ease-in-out infinite alternate;will-change:transform}
+.panel .bg::before{content:"";position:absolute;inset:0;background:inherit;transform:scale(1.06)}
+.panel.active .bg::before{animation:kb 16s ease-in-out infinite alternate}
+.panel .bg.vready::before{display:none}
+.panel .bg iframe,.panel .bg video{backface-visibility:hidden}
 @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
 .panel .bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);max-width:none;max-height:none;transform:translate(-50%,-50%) scale(1.32);border:0;pointer-events:none;opacity:0;transition:opacity .7s}
 .panel .bg iframe.ready{opacity:1}
@@ -485,7 +488,7 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
   function mountVideo(panel){if(mq.matches||panel.dataset.mounted||!(panel.dataset.yt||panel.dataset.mp4))return;panel.dataset.mounted=1;
     if(panel.dataset.mp4){var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.disablePictureInPicture=true;v.setAttribute('aria-hidden','true');
       var big=Math.max(window.innerWidth,window.innerHeight)*(window.devicePixelRatio||1)>1600;v.src=panel.dataset.mp4+(big?'-1080.mp4':'-720.mp4');
-      v.addEventListener('playing',function(){v.classList.add('ready');});v.addEventListener('loadeddata',function(){v.play().catch(function(){});});
+      v.addEventListener('playing',function(){v.classList.add('ready');v.parentElement.classList.add('vready');});v.addEventListener('loadeddata',function(){v.play().catch(function(){});});
       panel.querySelector('.bg').appendChild(v);panel._v=v;return;}
     var id=panel.dataset.yt,st=+(panel.dataset.start||0);
     var holder=document.createElement('div');panel.querySelector('.bg').appendChild(holder);
@@ -493,12 +496,12 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
       if(panel.dataset.api)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&start='+st+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.addEventListener('load',function(){f.classList.add('ready');});holder.replaceWith(f);},4000);
     whenYT(function(){clearTimeout(fallback);panel.dataset.api=1;
       var touch=window.matchMedia('(hover:none) and (pointer:coarse)').matches,needDelay=true,revealT=null,loopT=null;
-      function hide(f){clearTimeout(revealT);f.classList.remove('ready');}
-      function reveal(f,pl){clearTimeout(revealT);var ms=needDelay?(touch?2600:2600):0;needDelay=false;revealT=setTimeout(function(){f.classList.add('ready');noCaptions(pl);},ms);}
+      function hide(f){clearTimeout(revealT);f.classList.remove('ready');f.parentElement.classList.remove('vready');}
+      function reveal(f,pl){clearTimeout(revealT);var ms=needDelay?(touch?2600:2600):0;needDelay=false;revealT=setTimeout(function(){f.classList.add('ready');f.parentElement.classList.add('vready');noCaptions(pl);},ms);}
       new YT.Player(holder,{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{autoplay:1,mute:1,controls:0,start:st,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0},
         events:{onReady:function(e){var pl=e.target;panel._pl=pl;panel._st=st;pl.mute();noCaptions(pl);pl.seekTo(st,true);pl.playVideo();var f=pl.getIframe();f.setAttribute('aria-hidden','true');f.tabIndex=-1;
             // 끝나기 직전에 처음으로 되감아 재생 UI(일시정지/재생 버튼) 없이 이어 붙임
-            loopT=setInterval(function(){try{var d=pl.getDuration(),t=pl.getCurrentTime();if(d>1&&t>d-0.8){pl.seekTo(st,true);}}catch(err){}},250);},
+            loopT=setInterval(function(){try{var d=pl.getDuration(),t=pl.getCurrentTime();if(d>1&&t>d-0.8){pl.seekTo(st,true);}}catch(err){}},500);},
           onStateChange:function(e){var pl=e.target,f=pl.getIframe(),S=YT.PlayerState;
             if(e.data===S.PLAYING){reveal(f,pl);}
             else if(e.data===S.ENDED){hide(f);needDelay=true;pl.seekTo(st,true);pl.playVideo();}
@@ -508,7 +511,10 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
 
   // ---- 풀페이지 패널 활성화 / 페이저 ----
   var panels=[].slice.call(document.querySelectorAll('.panel')),pager=document.getElementById('pager'),pcur=pager.querySelector('.cur'),pbar=document.getElementById('pbar'),hd=document.getElementById('hd'),hint=document.getElementById('hint');
-  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);document.getElementById('ghostFixed').classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);try{if(p._pl){p._pl.seekTo(p._st||0,true);if(p._pl.getPlayerState()!==1)p._pl.playVideo();}}catch(err){}if(p._v){try{p._v.currentTime=0;}catch(err){}if(p._v.paused)p._v.play().catch(function(){});}}});},{threshold:[.55]});
+  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);document.getElementById('ghostFixed').classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);try{if(p._pl){p._pl.seekTo(p._st||0,true);if(p._pl.getPlayerState()!==1)p._pl.playVideo();}}catch(err){}if(p._v){try{p._v.currentTime=0;}catch(err){}if(p._v.paused)p._v.play().catch(function(){});}
+      var ai=panels.indexOf(p);panels.forEach(function(x,xi){var d=xi-ai;if(x===p)return;var near=d>=-1&&d<=2;
+        try{if(x._pl){var stt=x._pl.getPlayerState();if(near){if(stt!==1&&stt!==3)x._pl.playVideo();}else if(stt===1||stt===3){x._pl.pauseVideo();}}}catch(err){}
+        if(x._v){if(near){if(x._v.paused)x._v.play().catch(function(){});}else if(!x._v.paused){x._v.pause();x._v.classList.remove('ready');x._v.parentElement.classList.remove('vready');}}});}});},{threshold:[.55]});
   panels.forEach(function(p){pio.observe(p);});
   mountAround(panels[0]);
 
