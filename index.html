@@ -8,6 +8,15 @@
 <meta property="og:title" content="이상한콘텐츠 | STRANGE STORIES, REAL VIEWS">
 <meta property="og:description" content="정부·공공기관 전문 시그니처 영상·SNS 콘텐츠 스튜디오. 광고비 0원으로 터지는 콘텐츠.">
 <meta name="theme-color" content="#000000">
+<meta property="og:image" content="https://leesanghan.kr/img/og.jpg">
+<meta property="og:url" content="https://leesanghan.kr/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -37,6 +46,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .hd{position:fixed;top:0;left:0;right:0;z-index:50;height:84px;display:flex;align-items:center;padding:0 clamp(20px,4vw,56px);gap:clamp(20px,4vw,56px);transition:color .3s,background .3s;mix-blend-mode:normal}
 .hd.dark{color:var(--ink)}
 .hd .logo{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px;line-height:1}
+.hd .logo .mark{width:32px;height:32px;object-fit:contain;display:inline-block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
 .hd .logo i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:5px;background:linear-gradient(160deg,var(--accent),var(--accent-dark));color:#fff;font-size:17px;transform:rotate(-8deg);box-shadow:0 2px 8px rgba(229,9,20,.35)}
 .hd nav{display:flex;gap:clamp(18px,3vw,40px);font-family:var(--disp);font-weight:700;font-size:14px;letter-spacing:.06em}
 .hd nav a{opacity:.75;padding:6px 0;border-bottom:2px solid transparent}.hd nav a:hover,.hd nav a.on{opacity:1;border-color:currentColor}
@@ -47,7 +57,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 @media (max-width:820px){.hd{height:68px}.hd nav{display:none;position:fixed;inset:68px 0 auto 0;background:#000;color:#fff;flex-direction:column;gap:0;padding:10px 24px 24px}.hd nav.open{display:flex}.hd nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}.hd .burger{display:grid}.hd .cta{display:none}}
 </style>
 <header class="hd" id="hd">
-  <a class="logo" href="#home"><i aria-hidden="true">!</i>이상한콘텐츠</a>
+  <a class="logo" href="#home"><img class="mark" src="img/logo-96.png" alt="" width="32" height="32">이상한콘텐츠</a>
   <nav id="nav" aria-label="주요 메뉴"><a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#newsroom">NEWSROOM</a><a href="#contact">CONTACT</a></nav>
   <div class="right"><a class="cta" href="#contact">견적·문의</a><button class="burger" id="burger" aria-label="메뉴" aria-expanded="false"><span></span></button></div>
 </header>
@@ -423,7 +433,7 @@ fieldset{border:0;display:grid;gap:8px}legend{font-size:12px;font-weight:700;let
 
 <footer class="ft" id="ft">
   <div class="cols">
-    <div><div class="logo">이상한콘텐츠</div><p style="margin-top:10px;max-width:30ch">사람들의 머릿속에 각인시키다.<br>Strange stories, real views.</p></div>
+    <div><div class="logo"><img class="mark" src="img/logo-96.png" alt="" width="28" height="28" style="vertical-align:-6px;margin-right:8px">이상한콘텐츠</div><p style="margin-top:10px;max-width:30ch">사람들의 머릿속에 각인시키다.<br>Strange stories, real views.</p></div>
     <div><h4>COMPANY</h4><ul><li>이상한콘텐츠</li><li>대표 이재준</li><li>사업자등록번호 197-06-02852</li></ul></div>
     <div><h4>OFFICE</h4><ul><li>울산광역시 북구 명촌14길 7, 4층</li><li>전국 출장 가능</li></ul></div>
     <div><h4>LINKS</h4><ul><li><a href="https://www.youtube.com/@%EC%9D%B4%EC%83%81%ED%95%9C%EC%BD%98%ED%85%90%EC%B8%A0" target="_blank" rel="noopener">YouTube ↗</a></li><li><a href="https://app.notion.com/p/leesanghan/21f50859fc588054a8ecea4965e80b58" target="_blank" rel="noopener">포트폴리오 전체 (Notion) ↗</a></li><li><a href="https://www.instagram.com/leesanghan.kr/" target="_blank" rel="noopener">Instagram ↗</a></li></ul></div>
