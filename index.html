@@ -74,8 +74,8 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .ghost-fixed{position:sticky;top:110px;left:var(--gut);height:0;margin:0 0 0 var(--gut);z-index:1;pointer-events:none;transition:color .3s}
 .ghost-fixed.dark{color:rgba(0,0,0,.06)}
 #stage{position:fixed;inset:0;z-index:0;background:#000;overflow:hidden}
-#stage .slot{position:absolute;inset:0;opacity:0;transition:opacity .6s;background:#000 center/cover no-repeat;overflow:hidden}
-#stage .slot.on{opacity:1}
+#stage .slot{position:absolute;inset:0;background:#000 center/cover no-repeat;overflow:hidden;will-change:transform;z-index:1}
+#stage .slot.on{z-index:2}
 #stage .slot::before{content:"";position:absolute;inset:0;background:inherit;transform:scale(1.06)}
 #stage .slot.on::before{animation:kb 16s ease-in-out infinite alternate}
 #stage .slot.vready::before{display:none}
@@ -525,6 +525,12 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
       panels.forEach(function(x){if(x===p)return;try{if(x._pl){var stt=x._pl.getPlayerState();if(stt!==1&&stt!==3)x._pl.playVideo();}}catch(err){}if(x._v&&x._v.paused)x._v.play().catch(function(){});});}});},{threshold:[.55]});
   panels.forEach(function(p){pio.observe(p);});
   mountAround(panels[0]);
+  // 스크롤 동기화: 영상이 자기 패널과 함께 밀려 올라가고, 멈추면 모두 화면 안(0)에 겹쳐 둔다(아이폰이 미리 재생하도록)
+  (function(){var fp=document.getElementById('fp'),raf=0;
+    function sync(){raf=0;var st=fp.scrollTop,rest=null;
+      panels.forEach(function(pn){if(Math.abs(pn.offsetTop-st)<1.5)rest=pn;});
+      panels.forEach(function(pn){if(!pn._slot)return;var ty=rest?0:(pn.offsetTop-st);if(Math.abs(ty)>window.innerHeight*1.2)ty=(ty<0?-1:1)*window.innerHeight*1.2;pn._slot.style.transform='translate3d(0,'+ty+'px,0)';});}
+    fp.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(sync);},{passive:true});window.addEventListener('resize',sync);sync();})();
 
   // ---- 해시 라우팅 ----
   var views={home:'v-home',works:'v-works',about:'v-about',newsroom:'v-newsroom',contact:'v-contact'},cur='home';
