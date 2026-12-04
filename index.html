@@ -68,21 +68,23 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 
 <!-- ===== HOME: 풀스크린 패널 ===== -->
 <style>
-.fp{height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.fp{position:relative;z-index:1;height:100vh;height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .fp::-webkit-scrollbar{display:none}
 .panel{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:120px var(--gut) 90px;overflow:hidden}
 .ghost-fixed{position:sticky;top:110px;left:var(--gut);height:0;margin:0 0 0 var(--gut);z-index:1;pointer-events:none;transition:color .3s}
 .ghost-fixed.dark{color:rgba(0,0,0,.06)}
-.panel .bg{position:absolute;inset:0;z-index:-2;background:#000 center/cover no-repeat;overflow:hidden}
-.panel .bg::before{content:"";position:absolute;inset:0;background:inherit;transform:scale(1.06)}
-.panel.active .bg::before{animation:kb 16s ease-in-out infinite alternate}
-.panel .bg.vready::before{display:none}
-.panel .bg iframe,.panel .bg video{backface-visibility:hidden}
+#stage{position:fixed;inset:0;z-index:0;background:#000;overflow:hidden}
+#stage .slot{position:absolute;inset:0;opacity:0;transition:opacity .6s;background:#000 center/cover no-repeat;overflow:hidden}
+#stage .slot.on{opacity:1}
+#stage .slot::before{content:"";position:absolute;inset:0;background:inherit;transform:scale(1.06)}
+#stage .slot.on::before{animation:kb 16s ease-in-out infinite alternate}
+#stage .slot.vready::before{display:none}
+#stage iframe,#stage video{backface-visibility:hidden}
 @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
-.panel .bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);max-width:none;max-height:none;transform:translate(-50%,-50%) scale(1.32);border:0;pointer-events:none;opacity:0;transition:opacity .7s}
-.panel .bg iframe.ready{opacity:1}
-.panel .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;pointer-events:none}
-.panel .bg video.ready{opacity:1}
+#stage iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);max-width:none;max-height:none;transform:translate(-50%,-50%) scale(1.32);border:0;pointer-events:none;opacity:0;transition:opacity .7s}
+#stage iframe.ready{opacity:1}
+#stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;pointer-events:none}
+#stage video.ready{opacity:1}
 .panel .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 45%,rgba(0,0,0,.1) 75%),linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(0,0,0,.5))}
 .panel .body{position:relative;z-index:2;max-width:560px;margin-top:clamp(60px,10vh,120px);opacity:0;transform:translateY(24px);transition:opacity .9s .15s,transform .9s .15s}
 .panel.active .body{opacity:1;transform:none}
@@ -117,7 +119,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .panel h3{font-size:clamp(23px,6.4vw,30px)}
 .panel p{font-size:14.5px;line-height:1.65}
 
-.panel .bg iframe{width:max(100vw,177.78dvh);height:max(100dvh,56.25vw);transform:translate(-50%,-50%) scale(1.18)}
+#stage iframe{width:calc(max(100vw,177.78dvh)/2);height:calc(max(100dvh,56.25vw)/2);transform:translate(-50%,-50%) scale(2.36)}
 .panel .shade{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.2) 30%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.82))}
 .stills{display:none}
 .pager{right:calc(12px + env(safe-area-inset-right));gap:8px;font-size:11px}.pager .bar{height:70px}.pager .cur{font-size:13px}
@@ -126,6 +128,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .hint{display:none}}
 </style>
 <section class="view on" id="v-home">
+<div id="stage" aria-hidden="true"></div>
 <div class="fp" id="fp">
   <h2 class="ghost ghost-fixed" id="ghostFixed" aria-hidden="true">Strange<br>Stories</h2>
   <section class="panel" data-i="1" data-bg="p02" data-yt="pvumkIDI4xM">
@@ -483,8 +486,8 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
   var all=sig.map(function(i){return Object.assign({cat:'sig'},i);}).concat(ads.map(function(i){return Object.assign({cat:'ads'},i);}),sns.map(function(i){return Object.assign({cat:'sns'},i);}));
 
   // ---- 배경 이미지 / 영상 ----
-  document.querySelectorAll('.panel[data-bg] .bg').forEach(function(el){el.style.backgroundImage='url("'+src(el.parentElement.dataset.bg)+'")';});
-  document.querySelectorAll('.panel[data-poster] .bg').forEach(function(el){el.style.backgroundImage='url("'+el.parentElement.dataset.poster+'")';});
+  var stage=document.getElementById('stage');
+  document.querySelectorAll('.panel[data-bg],.panel[data-poster]').forEach(function(pn,idx){var sl=document.createElement('div');sl.className='slot'+(idx===0?' on':'');sl.style.backgroundImage='url("'+(pn.dataset.poster||src(pn.dataset.bg))+'")';stage.appendChild(sl);pn._slot=sl;});
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
   function noCaptions(pl){try{pl.unloadModule('captions');}catch(e){}try{pl.unloadModule('cc');}catch(e){}try{pl.setOption('captions','track',{});}catch(e){}}
   var ytQueue=[];window.onYouTubeIframeAPIReady=function(){ytQueue.splice(0).forEach(function(fn){fn();});};
@@ -493,15 +496,15 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
     if(panel.dataset.mp4){var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.disablePictureInPicture=true;v.setAttribute('aria-hidden','true');
       var big=Math.max(window.innerWidth,window.innerHeight)*(window.devicePixelRatio||1)>1600;v.src=panel.dataset.mp4+(big?'-1080.mp4':'-720.mp4');
       v.addEventListener('playing',function(){v.classList.add('ready');v.parentElement.classList.add('vready');});v.addEventListener('loadeddata',function(){v.play().catch(function(){});});
-      panel.querySelector('.bg').appendChild(v);panel._v=v;return;}
+      panel._slot.appendChild(v);panel._v=v;return;}
     var id=panel.dataset.yt,st=+(panel.dataset.start||0);
-    var holder=document.createElement('div');panel.querySelector('.bg').appendChild(holder);
+    var holder=document.createElement('div');panel._slot.appendChild(holder);
     var fallback=setTimeout(function(){ // API가 막힌 환경: 일반 iframe
       if(panel.dataset.api)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&start='+st+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.addEventListener('load',function(){f.classList.add('ready');});holder.replaceWith(f);},4000);
     whenYT(function(){clearTimeout(fallback);panel.dataset.api=1;
       var touch=window.matchMedia('(hover:none) and (pointer:coarse)').matches,needDelay=true,revealT=null,loopT=null;
       function hide(f){clearTimeout(revealT);f.classList.remove('ready');f.parentElement.classList.remove('vready');}
-      function reveal(f,pl){clearTimeout(revealT);var ms=needDelay?2300:0;needDelay=false;revealT=setTimeout(function(){f.classList.add('ready');f.parentElement.classList.add('vready');noCaptions(pl);},ms);}
+      function reveal(f,pl){clearTimeout(revealT);var ms=needDelay?2000:0;needDelay=false;revealT=setTimeout(function(){f.classList.add('ready');f.parentElement.classList.add('vready');noCaptions(pl);},ms);}
       new YT.Player(holder,{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{autoplay:1,mute:1,controls:0,start:st,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0},
         events:{onReady:function(e){var pl=e.target;panel._pl=pl;panel._st=st;pl.mute();noCaptions(pl);pl.seekTo(st,true);pl.playVideo();var f=pl.getIframe();f.setAttribute('aria-hidden','true');f.tabIndex=-1;
             // 끝나기 직전에 처음으로 되감아 재생 UI(일시정지/재생 버튼) 없이 이어 붙임
@@ -515,7 +518,7 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
 
   // ---- 풀페이지 패널 활성화 / 페이저 ----
   var panels=[].slice.call(document.querySelectorAll('.panel')),pager=document.getElementById('pager'),pcur=pager.querySelector('.cur'),pbar=document.getElementById('pbar'),hd=document.getElementById('hd'),hint=document.getElementById('hint');
-  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);document.getElementById('ghostFixed').classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);var first=!p._visited;p._visited=true;
+  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);if(x._slot)x._slot.classList.toggle('on',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);document.getElementById('ghostFixed').classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);var first=!p._visited;p._visited=true;
       try{if(p._pl){if(first)p._pl.seekTo(p._st||0,true);var ps=p._pl.getPlayerState();if(ps!==1&&ps!==3)p._pl.playVideo();}}catch(err){}
       if(p._v){if(first){try{p._v.currentTime=0;}catch(err){}}if(p._v.paused)p._v.play().catch(function(){});}
       // 한 번 활성화된 영상은 계속 재생(일시정지 없음). 아직 안 본 다음 1~2개는 미리 재생해 둔다.
