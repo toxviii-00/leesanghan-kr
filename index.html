@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://www.youtube.com/iframe_api" async></script>
 <style>
 /* 설계: 스튜디오형 풀스크린 패널(배경 영상 루프) + 고스트 영문 타이틀 + 번호 매긴 한글 소제목. 흑백 기본, 브랜드 주황은 화살표·활성 표시에만. 해시 라우팅(#home #works #about #newsroom #contact) */
 :root{--bg:#000;--bg-soft:#141414;--paper:#fff;--ink:#111;--ink-2:#666;--line:#e3e3e3;--w:#fff;--w2:rgba(255,255,255,.72);--accent:#FC5B08;--disp:"Outfit","Noto Sans KR",sans-serif;--kr:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--gut:clamp(20px,6vw,110px);color-scheme:dark}
@@ -57,7 +58,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .fp::-webkit-scrollbar{display:none}
 .panel{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:120px var(--gut) 90px;overflow:hidden;isolation:isolate}
 .panel .bg{position:absolute;inset:0;z-index:-2;background:#000 center/cover no-repeat}
-.panel .bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity 1.2s}
+.panel .bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .35s}
 .panel .bg iframe.ready{opacity:1}
 .panel .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 45%,rgba(0,0,0,.1) 75%),linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(0,0,0,.5))}
 .panel .ghost{position:absolute;top:110px;left:var(--gut)}
@@ -426,13 +427,24 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
   // ---- 배경 이미지 / 영상 ----
   document.querySelectorAll('.panel[data-bg] .bg').forEach(function(el){el.style.backgroundImage='url("'+src(el.parentElement.dataset.bg)+'")';});
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
-  function mountVideo(panel){if(mq.matches||panel.dataset.mounted||!panel.dataset.yt)return;panel.dataset.mounted=1;var id=panel.dataset.yt,st=panel.dataset.start||0;
-    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&start='+st+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1';f.title='';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.addEventListener('load',function(){setTimeout(function(){f.classList.add('ready');},1500);});panel.querySelector('.bg').appendChild(f);}
+  function noCaptions(pl){try{pl.unloadModule('captions');}catch(e){}try{pl.unloadModule('cc');}catch(e){}try{pl.setOption('captions','track',{});}catch(e){}}
+  var ytQueue=[];window.onYouTubeIframeAPIReady=function(){ytQueue.splice(0).forEach(function(fn){fn();});};
+  function whenYT(fn){if(window.YT&&YT.Player)fn();else ytQueue.push(fn);}
+  function mountVideo(panel){if(mq.matches||panel.dataset.mounted||!panel.dataset.yt)return;panel.dataset.mounted=1;var id=panel.dataset.yt,st=+(panel.dataset.start||0);
+    var holder=document.createElement('div');panel.querySelector('.bg').appendChild(holder);
+    var fallback=setTimeout(function(){ // API가 막힌 환경: 일반 iframe
+      if(panel.dataset.api)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&start='+st+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.addEventListener('load',function(){f.classList.add('ready');});holder.replaceWith(f);},4000);
+    whenYT(function(){clearTimeout(fallback);panel.dataset.api=1;
+      new YT.Player(holder,{host:'https://www.youtube-nocookie.com',videoId:id,playerVars:{autoplay:1,mute:1,controls:0,loop:1,playlist:id,start:st,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0},
+        events:{onReady:function(e){var pl=e.target;pl.mute();noCaptions(pl);pl.seekTo(st,true);pl.playVideo();var f=pl.getIframe();f.setAttribute('aria-hidden','true');f.tabIndex=-1;},
+          onStateChange:function(e){var f=e.target.getIframe();if(e.data===YT.PlayerState.PLAYING){f.classList.add('ready');noCaptions(e.target);}}}});});}
+  function mountAround(panel){mountVideo(panel);var i=panels.indexOf(panel);if(panels[i+1])mountVideo(panels[i+1]);}
 
   // ---- 풀페이지 패널 활성화 / 페이저 ----
   var panels=[].slice.call(document.querySelectorAll('.panel')),pager=document.getElementById('pager'),pcur=pager.querySelector('.cur'),pbar=document.getElementById('pbar'),hd=document.getElementById('hd'),hint=document.getElementById('hint');
-  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountVideo(p);}});},{threshold:[.55]});
+  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);}});},{threshold:[.55]});
   panels.forEach(function(p){pio.observe(p);});
+  mountAround(panels[0]);
 
   // ---- 해시 라우팅 ----
   var views={home:'v-home',works:'v-works',about:'v-about',newsroom:'v-newsroom',contact:'v-contact'},cur='home';
@@ -477,7 +489,8 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
   var modal=document.getElementById('modal'),frame=document.getElementById('frame'),mTitle=document.getElementById('mTitle'),mLink=document.getElementById('mLink'),mClose=document.getElementById('mClose');
   function openPlayer(id,title){frame.querySelectorAll('iframe,.fallback').forEach(function(n){n.remove();});
     var fb=document.createElement('div');fb.className='fallback';fb.textContent='영상이 보이지 않으면 아래 "YouTube에서 열기"를 눌러 주세요.';frame.appendChild(fb);
-    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1';f.title=title||'YouTube';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;frame.appendChild(f);
+    var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1&cc_load_policy=0&enablejsapi=1';f.title=title||'YouTube';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;frame.appendChild(f);
+    whenYT(function(){try{new YT.Player(f,{events:{onReady:function(e){noCaptions(e.target);},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING)noCaptions(e.target);}}});}catch(err){}});
     mTitle.textContent=title||'';mLink.href='https://www.youtube.com/watch?v='+id;modal.classList.add('open');mClose.focus();}
   function closePlayer(){modal.classList.remove('open');frame.querySelectorAll('iframe,.fallback').forEach(function(n){n.remove();});}
   mClose.addEventListener('click',closePlayer);modal.addEventListener('click',function(e){if(e.target===modal)closePlayer();});document.addEventListener('keydown',function(e){if(e.key==='Escape')closePlayer();});
