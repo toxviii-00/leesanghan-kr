@@ -83,6 +83,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .headlines{list-style:none;margin-top:26px;display:grid;gap:12px;max-width:620px}
 .headlines li{display:grid;grid-template-columns:92px 1fr;gap:14px;font-size:15px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;color:var(--w2)}
+.panel.light .headlines li{border-top-color:rgba(0,0,0,.1);color:var(--ink-2)}
 .headlines li b{font-family:var(--disp);font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--accent);padding-top:3px}
 .contact-p .big{font-family:var(--disp);font-weight:900;font-size:clamp(40px,7vw,110px);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
 .contact-p .big em{font-style:normal;color:var(--accent)}
@@ -139,6 +140,23 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
   </section>
   <section class="panel" data-i="6" data-bg="p08" data-yt="lZK8Khb_4k8">
     <div class="bg"></div><div class="shade"></div>
+    <h2 class="ghost">Strange<br>Stories</h2>
+    <div class="body">
+      <h3><small>여섯,</small>정책 안내도<br>콘텐츠가 된다</h3>
+      <p>양산시 "하진솔의 씨ㅍ18% 할인". 딱딱한 할인 정책 안내를 상황극 한 편으로 바꿔 인스타 220만, 유튜브 20만. 공지문을 올리는 대신, 사람들이 공유하고 싶은 장면을 만듭니다.</p>
+      <a class="arrow" href="#works" data-filter="nation">전국 지자체 작업 보기</a>
+    </div>
+  </section>
+  <section class="panel" data-i="7" data-bg="p07" data-yt="b6v_me5fJGY">
+    <div class="bg"></div><div class="shade"></div>
+    <h2 class="ghost">Strange<br>Stories</h2>
+    <div class="body">
+      <h3><small>일곱,</small>유명인 없이,<br>사람이 주인공</h3>
+      <p>괴산군 "어르신의 하루". 82세 어르신 한 분이 주인공이 되어 인스타 230만. 기획이 먼저고 섭외는 그다음이라는 원칙이 통한다는 증거입니다.</p>
+      <a class="arrow" href="#about">우리가 하지 않는 세 가지</a>
+    </div>
+  </section>
+  <section class="panel light" data-i="8">
     <h2 class="ghost">Newsroom</h2>
     <div class="body">
       <h3>광고 없이 만든 영상이<br>뉴스가 됐습니다.</h3>
@@ -146,8 +164,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
       <a class="arrow" href="#newsroom">언론 보도 전체 보기</a>
     </div>
   </section>
-  <section class="panel contact-p" data-i="7" data-bg="p07" data-yt="b6v_me5fJGY">
-    <div class="bg"></div><div class="shade"></div>
+  <section class="panel contact-p" data-i="9">
     <div class="body" style="max-width:none">
       <p class="big">Let's make it<br><em>strange.</em></p>
       <p style="max-width:52ch">아직 정해진 게 없어도 괜찮습니다. 목적과 예산 범위만 적어 주시면 비슷한 기관·기업 사례와 함께 2영업일 안에 회신드립니다.</p>
@@ -156,7 +173,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
     </div>
   </section>
 </div>
-<div class="pager" id="pager"><span class="cur">01</span><span class="bar"><i id="pbar"></i></span><span class="tot">07</span></div>
+<div class="pager" id="pager"><span class="cur">01</span><span class="bar"><i id="pbar"></i></span><span class="tot">09</span></div>
 <div class="hint" id="hint">SCROLL</div>
 </section>
 
@@ -478,7 +495,7 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
     wgrid.classList.toggle('sns-view',c.k==='sns');wgrid.innerHTML=list.map(card).join('');}
   filters.addEventListener('click',function(e){var b=e.target.closest('button');if(b)renderWorks(b.dataset.k);});
   renderWorks('all');
-  window.addEventListener('hashchange',function(){if(location.hash==='#works'&&pendingFilter){renderWorks(pendingFilter==='울주군'?'ulju':'all');pendingFilter=null;}});
+  window.addEventListener('hashchange',function(){if(location.hash==='#works'&&pendingFilter){renderWorks(pendingFilter==='울주군'?'ulju':pendingFilter);pendingFilter=null;}});
   // 홈 5번 패널 스틸 3장
 
 
