@@ -58,7 +58,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .fp::-webkit-scrollbar{display:none}
 .panel{position:relative;min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:120px var(--gut) 90px;overflow:hidden;isolation:isolate}
 .panel .bg{position:absolute;inset:0;z-index:-2;background:#000 center/cover no-repeat}
-.panel .bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%);border:0;pointer-events:none;opacity:0;transition:opacity .35s}
+.panel .bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);transform:translate(-50%,-50%) scale(1.32);border:0;pointer-events:none;opacity:0;transition:opacity .35s}
 .panel .bg iframe.ready{opacity:1}
 .panel .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 45%,rgba(0,0,0,.1) 75%),linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(0,0,0,.5))}
 .panel .ghost{position:absolute;top:110px;left:var(--gut)}
