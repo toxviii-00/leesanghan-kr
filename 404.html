@@ -186,6 +186,10 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 18px}
 .wcard{display:block}
 .wcard .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1a1a1a}
+.wcard.tall .th{aspect-ratio:9/16}
+.wgrid.sns-view{grid-template-columns:repeat(5,1fr)}
+@media (max-width:1000px){.wgrid.sns-view{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.wgrid.sns-view{grid-template-columns:repeat(2,1fr)}}
 .wcard .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;transition:transform .5s,filter .3s}
 .wcard:hover .th img{transform:scale(1.04)}
 .wcard .th::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent 50%);opacity:0;transition:opacity .3s}.wcard:hover .th::after{opacity:1}
@@ -467,9 +471,11 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
   var filters=document.getElementById('filters'),wgrid=document.getElementById('wgrid');
   filters.innerHTML=cats.map(function(c){return '<li><button data-k="'+c.k+'">'+c.en+' <sup>'+all.filter(c.f).length+'</sup><span class="kr"> '+c.kr+'</span></button></li>';}).join('');
   function card(it){var id=ytId(it.link);var views=[it.yt?'YouTube '+it.yt:'',it.sh?'Shorts '+it.sh:'',it.ig?'Insta '+it.ig:''].filter(Boolean).join(' · ');
-    return '<a class="wcard'+(id?'':' ext')+'" href="'+esc(it.link)+'" target="_blank" rel="noopener"'+(id?' data-yt="'+id+'" data-ptitle="'+esc(it.t)+'"':'')+'><span class="th"><img src="'+src(it.id)+'" alt="'+esc(it.t)+'" loading="lazy"><span class="pl" aria-hidden="true"></span></span><span class="t">'+esc(it.t)+(it.sub?' <span style="font-weight:400;opacity:.7">· '+esc(it.sub)+'</span>':'')+'</span><span class="m"><b>'+esc(it.org||'')+'</b>'+(views?'<span class="v">'+views+'</span>':'')+'</span></a>';}
+    return '<a class="wcard'+(id?'':' ext')+(it.cat==='sns'?' tall':'')+'" href="'+esc(it.link)+'" target="_blank" rel="noopener"'+(id?' data-yt="'+id+'" data-ptitle="'+esc(it.t)+'"':'')+'><span class="th"><img src="'+src(it.id)+'" alt="'+esc(it.t)+'" loading="lazy"><span class="pl" aria-hidden="true"></span></span><span class="t">'+esc(it.t)+(it.sub?' <span style="font-weight:400;opacity:.7">· '+esc(it.sub)+'</span>':'')+'</span><span class="m"><b>'+esc(it.org||'')+'</b>'+(views?'<span class="v">'+views+'</span>':'')+'</span></a>';}
   function renderWorks(k){var c=cats.find(function(x){return x.k===k;})||cats[0];filters.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.k===c.k);});
-    var list=all.filter(c.f);if(c.k!=='ads'&&c.k!=='sns')list=list.slice().sort(function(a,b){return best(b)-best(a);});wgrid.innerHTML=list.map(card).join('');}
+    var list=all.filter(c.f);if(c.k!=='ads'&&c.k!=='sns')list=list.slice().sort(function(a,b){return best(b)-best(a);});
+    if(c.k!=='sns')list=list.filter(function(i){return i.cat!=='sns';}).concat(list.filter(function(i){return i.cat==='sns';}));
+    wgrid.classList.toggle('sns-view',c.k==='sns');wgrid.innerHTML=list.map(card).join('');}
   filters.addEventListener('click',function(e){var b=e.target.closest('button');if(b)renderWorks(b.dataset.k);});
   renderWorks('all');
   window.addEventListener('hashchange',function(){if(location.hash==='#works'&&pendingFilter){renderWorks(pendingFilter==='울주군'?'ulju':'all');pendingFilter=null;}});
