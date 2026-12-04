@@ -2,7 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="이상한콘텐츠">
 <title>이상한콘텐츠</title>
 <meta name="description" content="사람들의 머릿속에 각인시키다. 정부·공공기관 전문 시그니처 영상·SNS 콘텐츠 스튜디오 이상한콘텐츠. 광고 없이 오가닉으로 터지는 이야기, 울산에서 전국으로.">
 <meta property="og:title" content="이상한콘텐츠 | STRANGE STORIES, REAL VIEWS">
@@ -43,7 +47,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 
 <!-- ===== 헤더 ===== -->
 <style>
-.hd{position:fixed;top:0;left:0;right:0;z-index:50;height:84px;display:flex;align-items:center;padding:0 clamp(20px,4vw,56px);gap:clamp(20px,4vw,56px);transition:color .3s,background .3s;mix-blend-mode:normal}
+.hd{position:fixed;top:0;left:0;right:0;z-index:50;height:calc(84px + env(safe-area-inset-top));display:flex;align-items:center;padding:env(safe-area-inset-top) clamp(20px,4vw,56px) 0;gap:clamp(20px,4vw,56px);transition:color .3s,background .3s;mix-blend-mode:normal}
 .hd.dark{color:var(--ink)}
 .hd .logo{font-family:var(--disp);font-weight:900;font-size:26px;letter-spacing:-.04em;display:flex;align-items:center;gap:8px;line-height:1}
 .hd .logo .mark{width:32px;height:32px;object-fit:contain;display:inline-block}
@@ -54,7 +58,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .hd .cta{padding:9px 16px;border:1.5px solid currentColor;border-radius:999px;font-family:var(--kr);font-weight:700;font-size:13px;letter-spacing:0}
 .hd .cta:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 .hd .burger{display:none;width:40px;height:40px;place-items:center}.hd .burger span{display:block;width:20px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
-@media (max-width:820px){.hd{height:68px}.hd nav{display:none;position:fixed;inset:68px 0 auto 0;background:#000;color:#fff;flex-direction:column;gap:0;padding:10px 24px 24px}.hd nav.open{display:flex}.hd nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}.hd .burger{display:grid}.hd .cta{display:none}}
+@media (max-width:820px){.hd{height:calc(68px + env(safe-area-inset-top))}.hd nav{display:none;position:fixed;inset:calc(68px + env(safe-area-inset-top)) 0 auto 0;background:#000;color:#fff;flex-direction:column;gap:0;padding:10px 24px 24px}.hd nav.open{display:flex}.hd nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px}.hd .burger{display:grid}.hd .cta{display:none}}
 </style>
 <header class="hd" id="hd">
   <a class="logo" href="#home"><img class="mark" src="img/logo-96.png" alt="" width="32" height="32">이상한콘텐츠</a>
@@ -107,8 +111,8 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .contact-p .big em{font-style:normal;color:var(--accent)}
 .contact-p .ways{margin-top:28px;display:grid;gap:8px;font-size:15px;color:var(--w2)}.contact-p .ways b{color:#fff;display:inline-block;min-width:60px;font-family:var(--disp);letter-spacing:.06em;font-size:12px}
 @media (max-width:820px){
-.panel{padding:96px 52px 88px 22px;justify-content:flex-end}
-.ghost-fixed{top:86px;margin-left:22px;font-size:clamp(38px,11.5vw,56px);max-width:none;color:rgba(255,255,255,.14)}
+.panel{padding:calc(96px + env(safe-area-inset-top)) calc(52px + env(safe-area-inset-right)) calc(88px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));justify-content:flex-end}
+.ghost-fixed{top:calc(86px + env(safe-area-inset-top));margin-left:calc(22px + env(safe-area-inset-left));font-size:clamp(38px,11.5vw,56px);max-width:none;color:rgba(255,255,255,.14)}
 .panel .body{margin-top:0;max-width:none}
 .panel h3{font-size:clamp(23px,6.4vw,30px)}
 .panel p{font-size:14.5px;line-height:1.65}
@@ -116,7 +120,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 .panel .bg iframe{width:max(100vw,177.78dvh);height:max(100dvh,56.25vw);transform:translate(-50%,-50%) scale(1.18)}
 .panel .shade{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.2) 30%,rgba(0,0,0,.45) 60%,rgba(0,0,0,.82))}
 .stills{display:none}
-.pager{right:12px;gap:8px;font-size:11px}.pager .bar{height:70px}.pager .cur{font-size:13px}
+.pager{right:calc(12px + env(safe-area-inset-right));gap:8px;font-size:11px}.pager .bar{height:70px}.pager .cur{font-size:13px}
 .headlines{max-width:none}.headlines li{grid-template-columns:72px 1fr;gap:10px;font-size:14px}
 .contact-p .big{font-size:clamp(40px,12.5vw,64px)}.contact-p .ways{font-size:14px}
 .hint{display:none}}
