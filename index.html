@@ -74,6 +74,8 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
 @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
 .panel .bg iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(100vh,56.25vw);max-width:none;max-height:none;transform:translate(-50%,-50%) scale(1.32);border:0;pointer-events:none;opacity:0;transition:opacity .7s}
 .panel .bg iframe.ready{opacity:1}
+.panel .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;pointer-events:none}
+.panel .bg video.ready{opacity:1}
 .panel .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.35) 45%,rgba(0,0,0,.1) 75%),linear-gradient(180deg,rgba(0,0,0,.4),rgba(0,0,0,0) 30%,rgba(0,0,0,.5))}
 .panel .body{position:relative;z-index:2;max-width:560px;margin-top:clamp(60px,10vh,120px);opacity:0;transform:translateY(24px);transition:opacity .9s .15s,transform .9s .15s}
 .panel.active .body{opacity:1;transform:none}
@@ -168,22 +170,30 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
       <a class="arrow" href="#works" data-filter="nation">전국 지자체 작업 보기</a>
     </div>
   </section>
-  <section class="panel" data-i="7" data-bg="p07" data-yt="b6v_me5fJGY">
+  <section class="panel" data-i="7" data-poster="img/pear-poster.jpg" data-mp4="video/pear">
     <div class="bg"></div><div class="shade"></div>
     <div class="body">
-      <h3><small>일곱,</small>유명인 없이,<br>사람이 주인공</h3>
+      <h3><small>일곱,</small>특산물 홍보도<br>밈이 된다</h3>
+      <p>울주군 "과즙이 많으면 일어나는 일". 배를 한 입 베어 무는 4초짜리 장면 하나로 인스타 1,580만. 이천시가 복숭아로 패러디하고, SBS·MBC·한국경제가 받아썼습니다.</p>
+      <a class="arrow" href="#works" data-filter="ulju">울주군 작업 보기</a>
+    </div>
+  </section>
+  <section class="panel" data-i="8" data-bg="p07" data-yt="b6v_me5fJGY">
+    <div class="bg"></div><div class="shade"></div>
+    <div class="body">
+      <h3><small>여덟,</small>유명인 없이,<br>사람이 주인공</h3>
       <p>괴산군 "어르신의 하루". 82세 어르신 한 분이 주인공이 되어 인스타 230만. 기획이 먼저고 섭외는 그다음이라는 원칙이 통한다는 증거입니다.</p>
       <a class="arrow" href="#about">우리가 하지 않는 세 가지</a>
     </div>
   </section>
-  <section class="panel light" data-i="8">
+  <section class="panel light" data-i="9">
     <div class="body">
       <h3>광고 없이 만든 영상이<br>뉴스가 됐습니다.</h3>
       <ul class="headlines" id="homeNews"></ul>
       <a class="arrow" href="#newsroom">언론 보도 전체 보기</a>
     </div>
   </section>
-  <section class="panel contact-p" data-i="9">
+  <section class="panel contact-p" data-i="10">
     <div class="body" style="max-width:none">
       <p class="big">Let's make it<br><em>strange.</em></p>
       <p style="max-width:52ch">아직 정해진 게 없어도 괜찮습니다. 목적과 예산 범위만 적어 주시면 비슷한 기관·기업 사례와 함께 2영업일 안에 회신드립니다.</p>
@@ -192,7 +202,7 @@ h1,h2,h3{font-weight:700;line-height:1.2;letter-spacing:-.02em}
     </div>
   </section>
 </div>
-<div class="pager" id="pager"><span class="cur">01</span><span class="bar"><i id="pbar"></i></span><span class="tot">09</span></div>
+<div class="pager" id="pager"><span class="cur">01</span><span class="bar"><i id="pbar"></i></span><span class="tot">10</span></div>
 <div class="hint" id="hint">SCROLL</div>
 </section>
 
@@ -467,11 +477,17 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
 
   // ---- 배경 이미지 / 영상 ----
   document.querySelectorAll('.panel[data-bg] .bg').forEach(function(el){el.style.backgroundImage='url("'+src(el.parentElement.dataset.bg)+'")';});
+  document.querySelectorAll('.panel[data-poster] .bg').forEach(function(el){el.style.backgroundImage='url("'+el.parentElement.dataset.poster+'")';});
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
   function noCaptions(pl){try{pl.unloadModule('captions');}catch(e){}try{pl.unloadModule('cc');}catch(e){}try{pl.setOption('captions','track',{});}catch(e){}}
   var ytQueue=[];window.onYouTubeIframeAPIReady=function(){ytQueue.splice(0).forEach(function(fn){fn();});};
   function whenYT(fn){if(window.YT&&YT.Player)fn();else ytQueue.push(fn);}
-  function mountVideo(panel){if(mq.matches||panel.dataset.mounted||!panel.dataset.yt)return;panel.dataset.mounted=1;var id=panel.dataset.yt,st=+(panel.dataset.start||0);
+  function mountVideo(panel){if(mq.matches||panel.dataset.mounted||!(panel.dataset.yt||panel.dataset.mp4))return;panel.dataset.mounted=1;
+    if(panel.dataset.mp4){var v=document.createElement('video');v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.disablePictureInPicture=true;v.setAttribute('aria-hidden','true');
+      var big=Math.max(window.innerWidth,window.innerHeight)*(window.devicePixelRatio||1)>1600;v.src=panel.dataset.mp4+(big?'-1080.mp4':'-720.mp4');
+      v.addEventListener('playing',function(){v.classList.add('ready');});v.addEventListener('loadeddata',function(){v.play().catch(function(){});});
+      panel.querySelector('.bg').appendChild(v);panel._v=v;return;}
+    var id=panel.dataset.yt,st=+(panel.dataset.start||0);
     var holder=document.createElement('div');panel.querySelector('.bg').appendChild(holder);
     var fallback=setTimeout(function(){ // API가 막힌 환경: 일반 iframe
       if(panel.dataset.api)return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&mute=1&controls=0&loop=1&playlist='+id+'&start='+st+'&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&disablekb=1';f.setAttribute('aria-hidden','true');f.tabIndex=-1;f.allow='autoplay; encrypted-media';f.addEventListener('load',function(){f.classList.add('ready');});holder.replaceWith(f);},4000);
@@ -492,7 +508,7 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
 
   // ---- 풀페이지 패널 활성화 / 페이저 ----
   var panels=[].slice.call(document.querySelectorAll('.panel')),pager=document.getElementById('pager'),pcur=pager.querySelector('.cur'),pbar=document.getElementById('pbar'),hd=document.getElementById('hd'),hint=document.getElementById('hint');
-  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);document.getElementById('ghostFixed').classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);try{if(p._pl&&p._pl.getPlayerState()!==1)p._pl.playVideo();}catch(err){}}});},{threshold:[.55]});
+  var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);document.getElementById('ghostFixed').classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);try{if(p._pl&&p._pl.getPlayerState()!==1)p._pl.playVideo();}catch(err){}if(p._v&&p._v.paused)p._v.play().catch(function(){});}});},{threshold:[.55]});
   panels.forEach(function(p){pio.observe(p);});
   mountAround(panels[0]);
 
