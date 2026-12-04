@@ -514,9 +514,8 @@ var DATA = {"signature": [{"id": "p01", "t": "(원조) 한국판 퉁퉁퉁 사�
   var pio=new IntersectionObserver(function(es){es.forEach(function(e){var p=e.target;if(e.intersectionRatio>.55){panels.forEach(function(x){x.classList.toggle('active',x===p);});var i=+p.dataset.i;pcur.textContent=('0'+i).slice(-2);pbar.style.height=(i/panels.length*100)+'%';var light=p.classList.contains('light');hd.classList.toggle('dark',light&&cur==='home');pager.classList.toggle('dark',light);document.getElementById('ghostFixed').classList.toggle('dark',light);hint.style.display=i===1?'':'none';mountAround(p);var first=!p._visited;p._visited=true;
       try{if(p._pl){if(first)p._pl.seekTo(p._st||0,true);var ps=p._pl.getPlayerState();if(ps!==1&&ps!==3)p._pl.playVideo();}}catch(err){}
       if(p._v){if(first){try{p._v.currentTime=0;}catch(err){}}if(p._v.paused)p._v.play().catch(function(){});}
-      var ai=panels.indexOf(p);panels.forEach(function(x,xi){if(x===p)return;var d=xi-ai,preload=!x._visited&&d>=1&&d<=2;
-        try{if(x._pl){var stt=x._pl.getPlayerState();if(preload){if(stt!==1&&stt!==3)x._pl.playVideo();}else if(stt===1||stt===3){x._pl.pauseVideo();}}}catch(err){}
-        if(x._v){if(preload){if(x._v.paused)x._v.play().catch(function(){});}else if(!x._v.paused){x._v.pause();}}});}});},{threshold:[.55]});
+      // 한 번 활성화된 영상은 계속 재생(일시정지 없음). 아직 안 본 다음 1~2개는 미리 재생해 둔다.
+      panels.forEach(function(x){if(x===p)return;try{if(x._pl){var stt=x._pl.getPlayerState();if(stt!==1&&stt!==3)x._pl.playVideo();}}catch(err){}if(x._v&&x._v.paused)x._v.play().catch(function(){});});}});},{threshold:[.55]});
   panels.forEach(function(p){pio.observe(p);});
   mountAround(panels[0]);
 
